@@ -1,0 +1,70 @@
+/* Monta o index.html a partir de ferramentas/index.modelo.html e slides/slideNN.html.
+ * Marcadores aceitos nos fragmentos:
+ *   <!--ESTRELAS n=90 x=0-1920 y=0-520 seed=11-->  → estrelas determinísticas (classes e1/e2/e3)
+ */
+var fs = require('fs');
+var path = require('path');
+
+var RAIZ = path.join(__dirname, '..');
+var NOMES = [
+  'Pinheiros com neve caindo', 'Lua e o trenó do Papai Noel', 'Árvore de Natal com luzes e presentes',
+  'Sagrada Família', 'Lareira com meias e presentes', 'Sala com árvore e janela com neve',
+  'Papai Noel descendo a lareira', 'Três Reis Magos e a Estrela de Belém', 'Boneco de neve',
+  'Guirlanda e Feliz Natal!'
+];
+
+function aleatorioComSemente(semente) {
+  var a = semente >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function faixa(txt) { var p = txt.split('-'); return [parseFloat(p[0]), parseFloat(p[1])]; }
+
+function estrelas(attrs) {
+  var n = parseInt(attrs.n || '80', 10);
+  var fx = faixa(attrs.x || '0-1920'), fy = faixa(attrs.y || '0-500');
+  var rnd = aleatorioComSemente(parseInt(attrs.seed || '1', 10));
+  var out = [];
+  for (var i = 0; i < n; i++) {
+    var x = (fx[0] + rnd() * (fx[1] - fx[0])).toFixed(1);
+    var y = (fy[0] + Math.pow(rnd(), 1.4) * (fy[1] - fy[0])).toFixed(1);
+    var r = (0.7 + Math.pow(rnd(), 3) * 2.2).toFixed(2);
+    out.push('<circle class="estrela e' + (1 + (i % 3)) + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>');
+  }
+  return '<g fill="#fff">' + out.join('') + '</g>';
+}
+
+function processar(fragmento) {
+  return fragmento.replace(/<!--ESTRELAS([^>]*)-->/g, function (_, args) {
+    var attrs = {};
+    args.trim().split(/\s+/).forEach(function (kv) { var p = kv.split('='); if (p[0]) attrs[p[0]] = p[1]; });
+    return estrelas(attrs);
+  });
+}
+
+function montar() {
+  var modelo = fs.readFileSync(path.join(RAIZ, 'ferramentas', 'index.modelo.html'), 'utf8');
+  var css = [], secoes = [];
+  for (var i = 1; i <= 10; i++) {
+    var nn = (i < 10 ? '0' : '') + i;
+    var arqSlide = path.join(RAIZ, 'slides', 'slide' + nn + '.html');
+    var arqCss = path.join(RAIZ, 'css', 'slide' + nn + '.css');
+    var corpo = fs.existsSync(arqSlide)
+      ? processar(fs.readFileSync(arqSlide, 'utf8')).trim()
+      : '<div class="provisorio">' + i + '. ' + NOMES[i - 1] + '</div>';
+    if (fs.existsSync(arqCss)) css.push('<link rel="stylesheet" href="css/slide' + nn + '.css">');
+    secoes.push('<section class="slide" id="slide' + nn + '">\n' + corpo + '\n</section>');
+  }
+  var html = modelo.replace('<!--CSS-->', css.join('\n')).replace('<!--SLIDES-->', secoes.join('\n\n'));
+  fs.writeFileSync(path.join(RAIZ, 'index.html'), html);
+  return html;
+}
+
+if (require.main === module) { montar(); console.log('index.html montado'); }
+module.exports = { montar: montar, processar: processar, aleatorioComSemente: aleatorioComSemente };

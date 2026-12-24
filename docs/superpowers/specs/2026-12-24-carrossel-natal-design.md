@@ -48,7 +48,15 @@ Uma página web que fica rodando em loop numa Smart TV LG, como decoração dura
 | B) Canvas desenhado quadro a quadro | Tudo pintado pelo programa a cada quadro | Mais liberdade para efeitos, mas pesa mais na TV e cada cena demora mais. |
 | C) Imagens realistas com efeitos por cima | Fotos ou imagens com neve e brilho sobrepostos | Visual realista, mas depende de 10 imagens que não existem, e a animação fica limitada. |
 
-O usuário escolheu a **A**. Como complemento, uma camada leve em Canvas só para os flocos de neve, nas cenas que têm neve.
+O usuário escolheu primeiro a **A**, com uma camada leve em Canvas para os flocos de neve.
+
+**Revisão (2026-12-24):** depois de ver o slide 1 ilustrado, o usuário pediu imagens mais realistas. A nova forma escolhida:
+
+- **Imagens realistas geradas por IA, com animação por cima.** Para cada slide há um pedido em `prompts/slideNN.md`. O usuário gera a imagem numa outra IA e salva em `imagens/`.
+- **A animação fica a cargo do código:** neve em canvas, brilhos e luzes piscando sobre as lâmpadas, chamas e brasas tremulando, aproximação lenta da câmera, silhuetas e recortes em movimento (o trenó cruzando a lua, o Noel descendo).
+- **Textos:** o "Feliz Natal!" é escrito pela página, e não pela IA de imagem.
+- **Formas descartadas:** vídeos de bancos gratuitos, porque faltam vários temas e os estilos ficariam misturados; e a forma mista.
+- **O que se perde:** movimentos grandes ficam limitados a recortes animados.
 
 ## Como vai ser construído
 

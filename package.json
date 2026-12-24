@@ -4,6 +4,7 @@
   "private": true,
   "description": "Carrossel de Natal animado para Smart TV",
   "scripts": {
-    "test": "node --test \"tests/*.test.js\""
+    "test": "node --test \"tests/*.test.js\"",
+    "montar": "node ferramentas/montar.js"
   }
 }

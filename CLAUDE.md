@@ -10,6 +10,10 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 
 - `index.html`: o palco (`#palco`, 1920×1080) com as 10 seções `#slide01`…`#slide10`.
 - `css/base.css`: tela cheia, escala, fade entre slides.
+- **Mudança de forma (2026-12-24):** o usuário pediu cenas realistas. Cada slide agora usa uma imagem gerada por IA (`imagens/slideNN.jpg`), e o código anima por cima (neve, brilhos, chamas, recortes em movimento).
+- `prompts/slideNN.md`: os pedidos de imagem (em inglês) para colar em outra IA. As instruções estão em `prompts/LEIA-ME.md`.
+- `imagens/`: as imagens geradas pelo usuário. O slide 7 tem `slide07-fundo.jpg` e `slide07-noel.png`, um recorte em fundo verde que é removido com Python e PIL.
+- `slides/slideNN.html`: o conteúdo de cada cena. O `index.html` é GERADO por `npm run montar` (`ferramentas/montar.js` e `ferramentas/index.modelo.html`). Não edite o `index.html` à mão.
 - `css/slideNN.css`: as animações de cada cena. Todas ficam sob `#slideNN.ativo`, para recomeçarem quando o slide entra.
 - `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala` e `iniciar`. A cada troca, dispara o evento `slide-ativo`.
 - `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`).
