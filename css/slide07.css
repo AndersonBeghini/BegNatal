@@ -1,142 +1,121 @@
-/* Slide 7 — Papai Noel descendo pela lareira com o saco de presentes */
+/* Slide 7 — Papai Noel descendo pela chaminé com o saco de presentes (telhado, à noite) */
 
-#slide07 .camera { -webkit-transform-origin: 50% 70%; transform-origin: 50% 70%; }
+#slide07 .camera { -webkit-transform-origin: 50% 35%; transform-origin: 50% 35%; }
 #slide07 .luz { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+#slide07 .brilho.estrela { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 
-/* Tudo acima da boca da lareira (y < 405) fica escondido: é a chaminé */
-#slide07 .recorte-chamine {
+#slide07 .halo-lua {
+  position: absolute;
+  left: 333px;
+  top: 212px;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, circle, rgba(230,240,255,0) 26%, rgba(230,240,255,.28) 30%, rgba(200,215,255,.08) 50%, rgba(200,215,255,0) 70%);
+  background: radial-gradient(circle at center, rgba(230,240,255,0) 26%, rgba(230,240,255,.28) 30%, rgba(200,215,255,.08) 50%, rgba(200,215,255,0) 70%);
+}
+
+/* Só o que está ACIMA da borda da chaminé (y < 250) aparece: o resto está "dentro" dela */
+#slide07 .acima-chamine {
   position: absolute;
   left: 0;
-  top: 405px;
+  top: 0;
   width: 1920px;
-  height: 675px;
+  height: 250px;
   overflow: hidden;
 }
 
-/* Papai Noel: 460 px de altura, pés pousando na base da lareira (y = 900) */
+/* Papai Noel: 390 × 585 px (1,3×). Pousado, a borda da chaminé fica logo acima do cinto */
 #slide07 .noel {
   position: absolute;
-  left: 768px;
-  top: 35px;
-  width: 285px;
-  height: 460px;
-  -webkit-transform-origin: 50% 100%;
-  transform-origin: 50% 100%;
-  -webkit-transform: translateY(-560px);
-  transform: translateY(-560px);
+  left: 765px;
+  top: 0;
+  width: 390px;
+  height: 585px;
+  -webkit-transform: translateY(-600px);
+  transform: translateY(-600px);
 }
-#slide07 .noel img { width: 285px; height: 460px; display: block; }
-#slide07 .balanco { -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
+#slide07 .noel img { width: 390px; height: 585px; display: block; }
+#slide07 .balanco { -webkit-transform-origin: 50% 70%; transform-origin: 50% 70%; }
 
-#slide07 .fuligem {
+#slide07 .fuligem-nuvem {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  left: 960px;
+  top: 235px;
+  width: 360px;
+  height: 200px;
+  margin: -100px 0 0 -180px;
   border-radius: 50%;
-  background: #2a2522;
+  background: -webkit-radial-gradient(center, ellipse, rgba(90,85,85,.75) 0, rgba(80,75,75,.35) 45%, rgba(70,65,65,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(90,85,85,.75) 0, rgba(80,75,75,.35) 45%, rgba(70,65,65,0) 70%);
   opacity: 0;
 }
-
-/* Nuvem de fuligem no pouso */
-#slide07 .poeira {
-  position: absolute;
-  left: 910px;
-  top: 880px;
-  width: 520px;
-  height: 220px;
-  margin: -110px 0 0 -260px;
-  border-radius: 50%;
-  background: -webkit-radial-gradient(center, ellipse, rgba(120,110,105,.75) 0, rgba(110,100,95,.35) 45%, rgba(100,90,85,0) 70%);
-  background: radial-gradient(ellipse at center, rgba(120,110,105,.75) 0, rgba(110,100,95,.35) 45%, rgba(100,90,85,0) 70%);
-  opacity: 0;
-}
-
-#slide07 .brasas {
-  position: absolute;
-  left: 955px;
-  top: 830px;
-  width: 460px;
-  height: 180px;
-  margin: -90px 0 0 -230px;
-  border-radius: 50%;
-  background: -webkit-radial-gradient(center, ellipse, rgba(255,120,40,.6) 0, rgba(255,80,20,.2) 45%, rgba(255,70,0,0) 70%);
-  background: radial-gradient(ellipse at center, rgba(255,120,40,.6) 0, rgba(255,80,20,.2) 45%, rgba(255,70,0,0) 70%);
-}
-
-#slide07 .magia { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+#slide07 .magia { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
 
 #slide07.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
-#slide07.ativo .noel { -webkit-animation: s7-noel 20s linear both; animation: s7-noel 20s linear both; }
-#slide07.ativo .balanco { -webkit-animation: s7-balanco 1.6s ease-in-out infinite alternate; animation: s7-balanco 1.6s ease-in-out infinite alternate; }
-#slide07.ativo .fuligem { -webkit-animation: s7-fuligem 20s linear both; animation: s7-fuligem 20s linear both; }
-#slide07.ativo .fuligem.u2 { -webkit-animation-delay: .4s; animation-delay: .4s; }
-#slide07.ativo .fuligem.u3 { -webkit-animation-delay: .9s; animation-delay: .9s; }
-#slide07.ativo .fuligem.u4 { -webkit-animation-delay: 1.3s; animation-delay: 1.3s; }
-#slide07.ativo .poeira { -webkit-animation: s7-poeira 20s ease-out both; animation: s7-poeira 20s ease-out both; }
-#slide07.ativo .magia { -webkit-animation: s7-magia 20s ease-in-out both; animation: s7-magia 20s ease-in-out both; }
-#slide07.ativo .magia.m2 { -webkit-animation-delay: .3s; animation-delay: .3s; }
-#slide07.ativo .magia.m3 { -webkit-animation-delay: .6s; animation-delay: .6s; }
-#slide07.ativo .brasas { -webkit-animation: s7-brasas 2.4s linear infinite; animation: s7-brasas 2.4s linear infinite; }
+#slide07.ativo .halo-lua { -webkit-animation: s7-halo 5s ease-in-out infinite alternate; animation: s7-halo 5s ease-in-out infinite alternate; }
+#slide07.ativo .brilho.estrela { -webkit-animation: brilho-piscar 3.4s ease-in-out infinite; animation: brilho-piscar 3.4s ease-in-out infinite; }
+#slide07.ativo .brilho.estrela:nth-of-type(2n) { -webkit-animation-duration: 4.5s; animation-duration: 4.5s; -webkit-animation-delay: -2s; animation-delay: -2s; }
 #slide07.ativo .luz.l1 { -webkit-animation: brilho-piscar 1.8s ease-in-out infinite; animation: brilho-piscar 1.8s ease-in-out infinite; }
 #slide07.ativo .luz.l2 { -webkit-animation: brilho-piscar 1.8s ease-in-out -.6s infinite; animation: brilho-piscar 1.8s ease-in-out -.6s infinite; }
 #slide07.ativo .luz.l3 { -webkit-animation: brilho-piscar 1.8s ease-in-out -1.2s infinite; animation: brilho-piscar 1.8s ease-in-out -1.2s infinite; }
+#slide07.ativo .noel { -webkit-animation: s7-noel 20s linear both; animation: s7-noel 20s linear both; }
+#slide07.ativo .balanco { -webkit-animation: s7-balanco 1.4s ease-in-out infinite alternate; animation: s7-balanco 1.4s ease-in-out infinite alternate; }
+#slide07.ativo .fuligem-nuvem { -webkit-animation: s7-nuvem 20s ease-out both; animation: s7-nuvem 20s ease-out both; }
+#slide07.ativo .magia { -webkit-animation: s7-magia 20s ease-in-out both; animation: s7-magia 20s ease-in-out both; }
+#slide07.ativo .magia.m2 { -webkit-animation-delay: .3s; animation-delay: .3s; }
+#slide07.ativo .magia.m3 { -webkit-animation-delay: .6s; animation-delay: .6s; }
 
-/* Descida (2,5 s → 6 s), quique no pouso, passo à frente (11 s → 14 s) */
+/* 2 s → 5 s: desce do céu e pousa (quique) · 5 s → 11 s: acena · 11 s → 15 s: afunda na chaminé */
 @-webkit-keyframes s7-noel {
-  0%, 12.5% { -webkit-transform: translateY(-560px); -webkit-animation-timing-function: ease-in; }
-  29%  { -webkit-transform: translateY(6px) scale(1.04, .93); -webkit-animation-timing-function: ease-out; }
-  32%  { -webkit-transform: translateY(-18px) scale(.98, 1.03); -webkit-animation-timing-function: ease-in; }
-  35%  { -webkit-transform: translateY(0) scale(1, 1); }
-  55%  { -webkit-transform: translateY(0) scale(1, 1); -webkit-animation-timing-function: ease-in-out; }
-  70%, 100% { -webkit-transform: translateY(85px) scale(1.3); }
+  0%, 10% { -webkit-transform: translateY(-600px); -webkit-animation-timing-function: ease-in; }
+  23%  { -webkit-transform: translateY(16px); -webkit-animation-timing-function: ease-out; }
+  26%  { -webkit-transform: translateY(-18px); -webkit-animation-timing-function: ease-in; }
+  29%  { -webkit-transform: translateY(0); }
+  55%  { -webkit-transform: translateY(0); -webkit-animation-timing-function: ease-in; }
+  75%, 100% { -webkit-transform: translateY(600px); }
 }
 @keyframes s7-noel {
-  0%, 12.5% { transform: translateY(-560px); animation-timing-function: ease-in; }
-  29%  { transform: translateY(6px) scale(1.04, .93); animation-timing-function: ease-out; }
-  32%  { transform: translateY(-18px) scale(.98, 1.03); animation-timing-function: ease-in; }
-  35%  { transform: translateY(0) scale(1, 1); }
-  55%  { transform: translateY(0) scale(1, 1); animation-timing-function: ease-in-out; }
-  70%, 100% { transform: translateY(85px) scale(1.3); }
+  0%, 10% { transform: translateY(-600px); animation-timing-function: ease-in; }
+  23%  { transform: translateY(16px); animation-timing-function: ease-out; }
+  26%  { transform: translateY(-18px); animation-timing-function: ease-in; }
+  29%  { transform: translateY(0); }
+  55%  { transform: translateY(0); animation-timing-function: ease-in; }
+  75%, 100% { transform: translateY(600px); }
 }
-@-webkit-keyframes s7-balanco { from { -webkit-transform: rotate(-1.8deg); } to { -webkit-transform: rotate(1.8deg); } }
-@keyframes s7-balanco { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
-@-webkit-keyframes s7-fuligem {
-  0% { opacity: 0; -webkit-transform: translateY(0); }
-  2% { opacity: .9; }
-  12% { opacity: .7; -webkit-transform: translateY(480px); }
-  13%, 100% { opacity: 0; -webkit-transform: translateY(490px); }
+@-webkit-keyframes s7-balanco { from { -webkit-transform: rotate(-2.5deg); } to { -webkit-transform: rotate(2.5deg); } }
+@keyframes s7-balanco { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@-webkit-keyframes s7-halo { from { opacity: .5; } to { opacity: 1; } }
+@keyframes s7-halo { from { opacity: .5; } to { opacity: 1; } }
+/* Nuvem de fuligem: um pouco no pouso (4,6 s) e forte quando ele some (15 s) */
+@-webkit-keyframes s7-nuvem {
+  0%, 22% { opacity: 0; -webkit-transform: scale(.4); }
+  25% { opacity: .5; -webkit-transform: scale(.8); }
+  33% { opacity: 0; -webkit-transform: scale(1.3) translateY(-40px); }
+  73% { opacity: 0; -webkit-transform: scale(.4); }
+  77% { opacity: .9; -webkit-transform: scale(1); }
+  95%, 100% { opacity: 0; -webkit-transform: scale(2.2, 1.8) translateY(-90px); }
 }
-@keyframes s7-fuligem {
-  0% { opacity: 0; transform: translateY(0); }
-  2% { opacity: .9; }
-  12% { opacity: .7; transform: translateY(480px); }
-  13%, 100% { opacity: 0; transform: translateY(490px); }
-}
-@-webkit-keyframes s7-poeira {
-  0%, 28.5% { opacity: 0; -webkit-transform: scale(.3); }
-  31% { opacity: .9; -webkit-transform: scale(.8); }
-  45% { opacity: 0; -webkit-transform: scale(1.6, 1.3) translateY(-40px); }
-  100% { opacity: 0; -webkit-transform: scale(1.6, 1.3) translateY(-40px); }
-}
-@keyframes s7-poeira {
-  0%, 28.5% { opacity: 0; transform: scale(.3); }
-  31% { opacity: .9; transform: scale(.8); }
-  45% { opacity: 0; transform: scale(1.6, 1.3) translateY(-40px); }
-  100% { opacity: 0; transform: scale(1.6, 1.3) translateY(-40px); }
+@keyframes s7-nuvem {
+  0%, 22% { opacity: 0; transform: scale(.4); }
+  25% { opacity: .5; transform: scale(.8); }
+  33% { opacity: 0; transform: scale(1.3) translateY(-40px); }
+  73% { opacity: 0; transform: scale(.4); }
+  77% { opacity: .9; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(2.2, 1.8) translateY(-90px); }
 }
 @-webkit-keyframes s7-magia {
-  0%, 30% { opacity: 0; -webkit-transform: scale(.2); }
-  34% { opacity: 1; -webkit-transform: scale(1.2); }
-  40% { opacity: .2; -webkit-transform: scale(.6); }
-  46% { opacity: 1; -webkit-transform: scale(1); }
-  54%, 100% { opacity: 0; -webkit-transform: scale(.3) translateY(-60px); }
+  0%, 74% { opacity: 0; -webkit-transform: scale(.2); }
+  78% { opacity: 1; -webkit-transform: scale(1.2); }
+  84% { opacity: .2; -webkit-transform: scale(.6); }
+  89% { opacity: 1; -webkit-transform: scale(1); }
+  97%, 100% { opacity: 0; -webkit-transform: scale(.3) translateY(-80px); }
 }
 @keyframes s7-magia {
-  0%, 30% { opacity: 0; transform: scale(.2); }
-  34% { opacity: 1; transform: scale(1.2); }
-  40% { opacity: .2; transform: scale(.6); }
-  46% { opacity: 1; transform: scale(1); }
-  54%, 100% { opacity: 0; transform: scale(.3) translateY(-60px); }
+  0%, 74% { opacity: 0; transform: scale(.2); }
+  78% { opacity: 1; transform: scale(1.2); }
+  84% { opacity: .2; transform: scale(.6); }
+  89% { opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(.3) translateY(-80px); }
 }
-@-webkit-keyframes s7-brasas { 0% { opacity: .6; } 17% { opacity: 1; } 30% { opacity: .5; } 48% { opacity: .9; } 63% { opacity: .6; } 81% { opacity: 1; } 100% { opacity: .6; } }
-@keyframes s7-brasas { 0% { opacity: .6; } 17% { opacity: 1; } 30% { opacity: .5; } 48% { opacity: .9; } 63% { opacity: .6; } 81% { opacity: 1; } 100% { opacity: .6; } }

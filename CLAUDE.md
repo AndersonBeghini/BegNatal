@@ -9,14 +9,14 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 ## Estrutura
 
 - `index.html`: o palco (`#palco`, 1920×1080) com as 10 seções `#slide01`…`#slide10`.
-- `css/base.css`: tela cheia, escala, fade entre slides.
+- `css/base.css`: tela cheia, escala, fade entre slides. Na troca, o slide novo recebe `ativo visivel` e o antigo fica `ativo saindo` até o fim do fade (1,1 s), para a animação dele não pular.
 - **Mudança de forma (2026-12-24):** o usuário pediu cenas realistas. Cada slide agora usa uma imagem gerada por IA (`imagens/slideNN.jpg`), e o código anima por cima (neve, brilhos, chamas, recortes em movimento).
 - `prompts/slideNN.md`: os pedidos de imagem (em inglês) para colar em outra IA. As instruções estão em `prompts/LEIA-ME.md`.
-- `imagens/`: as imagens geradas pelo usuário. O slide 7 tem `slide07-fundo.jpg` e `slide07-noel.png`, um recorte em fundo verde que é removido com Python e PIL.
+- `imagens/`: as imagens geradas pelo usuário. O slide 7 vem de `Slide7-1.jpeg` (telhado com chaminé) e `Slide7-2.png` (Noel em pé em fundo verde, removido com Python e PIL), que o `otimizar.py` transforma em `img/slide07-fundo.jpg` e `img/slide07-noel.png`.
 - `slides/slideNN.html`: o conteúdo de cada cena. O `index.html` é GERADO por `npm run montar` (`ferramentas/montar.js` e `ferramentas/index.modelo.html`). Não edite o `index.html` à mão.
 - `css/slideNN.css`: as animações de cada cena. Todas ficam sob `#slideNN.ativo`, para recomeçarem quando o slide entra.
-- `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala` e `iniciar`. A cada troca, dispara o evento `slide-ativo`.
-- `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`).
+- `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala` e `iniciar`. A cada troca, dispara `slide-ativo` no slide que entra e, ao fim do fade, `slide-inativo` no que saiu. `?dur` fora de 3..3600 volta para 20; um `%` malformado na URL é ignorado.
+- `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`). Neve e fogo usam `Neve.fatorTempo` para andar no mesmo ritmo em qualquer taxa de quadros.
 - `js/fogo.js`: o fogo de partículas em canvas (`<canvas class="fogo" data-base="x0,x1,y" data-altura data-quantidade data-jatos>`). A constante `VELOCIDADE` controla o ritmo.
 - `ferramentas/otimizar.py`: gera as imagens de `img/` a partir de `imagens/` e cria `slide05-semfogo.jpg`, a foto com as chamas apagadas.
 - `js/tv.js`: cuidados com a TV. Usa a Wake Lock API e, como reserva, um vídeo mudo em loop (`media/keepalive.*`, do NoSleep.js, licença MIT) para impedir o protetor de tela. OK, Enter ou clique colocam em tela cheia, e o cursor some depois de 3 s.
@@ -45,7 +45,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - [x] 4 Sagrada Família (estrela, feixe, partículas, chamas, luz no menino)
 - [x] 5 Lareira com meias (foto sem as chamas estáticas, img/slide05-semfogo.jpg + fogo de partículas js/fogo.js; VELOCIDADE=0.65)
 - [x] 6 Sala com janela e neve (neve com máscara dos vidros img/slide06-vidro.png, pisca-pisca, vapor)
-- [x] 7 Noel descendo a lareira (recorte img/slide07-noel.png desce clipado pela boca da lareira, pousa e dá um passo à frente). **PENDENTE: o usuário quer revisitar este slide mais tarde** (possível nova imagem do Noel em pé).
+- [x] 7 Noel na chaminé do telhado (recorte img/slide07-noel.png, 390×585, desce do céu, fica da cintura para cima acenando e afunda; clipado em `.acima-chamine` até y=250; fuligem, faíscas, neve, lua e pisca-pisca)
 - [x] 8 Reis Magos (estrela com raios e feixe, vento de areia, câmera acompanha a caravana)
 - [x] 9 Boneco de neve (braço recortado img/slide09-braco.png acenando sobre img/slide09-base.jpg, neve, cristais)
 - [x] 10 Guirlanda e Feliz Natal (luzes, bokeh, texto escrito em Great Vibes com brilho e reflexo; fonte em fontes/)
