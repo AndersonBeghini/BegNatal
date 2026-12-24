@@ -30,3 +30,36 @@ test('calcularEscala', function () {
   assert.strictEqual(C.calcularEscala(1280, 1080), 1280 / 1920);
   assert.strictEqual(C.calcularEscala(1920, 540), 0.5);
 });
+
+test('lerParametros: % malformado não derruba a página', function () {
+  ['?slide=%', '?%=1', '?slide=%E0%A4%A', '?dur=%zz'].forEach(function (s) {
+    var r = C.lerParametros(s);
+    assert.ok(r.slide === null || typeof r.slide === 'number', s);
+    assert.strictEqual(typeof r.dur, 'number', s);
+  });
+  assert.deepStrictEqual(C.lerParametros('?slide=%'), { slide: null, dur: 20 });
+});
+test('lerParametros: dur tem teto de 3600 s', function () {
+  assert.strictEqual(C.lerParametros('?dur=3000000').dur, 20);
+  assert.strictEqual(C.lerParametros('?dur=3600').dur, 3600);
+});
+
+function el(id, cls) { return { id: id, className: cls || 'slide', offsetWidth: 0 }; }
+function tem(e, c) { return (' ' + e.className + ' ').indexOf(' ' + c + ' ') >= 0; }
+
+test('troca: o slide que sai continua animado e visível por baixo durante o fade', function () {
+  var a = el('slide01', 'slide ativo visivel'), b = el('slide02');
+  C.entrarSlide(b);
+  C.sairSlide(a);
+  assert.ok(tem(b, 'ativo') && tem(b, 'visivel'), 'novo slide ativo e visível');
+  assert.ok(tem(a, 'ativo'), 'o antigo continua ativo (animações não reiniciam)');
+  assert.ok(tem(a, 'saindo') && !tem(a, 'visivel'), 'o antigo fica por baixo');
+  C.finalizarSaida(a);
+  assert.ok(!tem(a, 'ativo') && !tem(a, 'saindo') && !tem(a, 'visivel'), 'depois do fade, o antigo é desligado');
+  assert.ok(tem(a, 'slide'), 'mantém a classe base');
+});
+test('troca: reentrar num slide reinicia as classes sem duplicar', function () {
+  var a = el('slide01', 'slide ativo saindo');
+  C.entrarSlide(a);
+  assert.strictEqual(a.className.replace(/\s+/g, ' ').trim(), 'slide ativo visivel');
+});

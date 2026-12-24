@@ -22,6 +22,19 @@
     return flocos;
   }
 
+  // Quantos "quadros de 60 fps" se passaram desde o último quadro (limitado a 3 após pausas)
+  function fatorTempo(anterior, agora) {
+    if (anterior === null || anterior === undefined) return 1;
+    var f = (agora - anterior) / (1000 / 60);
+    if (f < 0.25) f = 0.25;
+    if (f > 3) f = 3;
+    return f;
+  }
+
+  function agoraMs(ts) {
+    return typeof ts === 'number' ? ts : (raiz.performance && raiz.performance.now ? raiz.performance.now() : new Date().getTime());
+  }
+
   // "x,y,w,h;x,y,w,h" → [[x,y,w,h], ...] (áreas onde a neve aparece; vazio = tela toda)
   function lerRecortes(texto) {
     if (!texto) return [];
@@ -41,10 +54,13 @@
     var flocos = gerarFlocos(quantidade, larg, alt, Math.random);
     var vento = parseFloat(canvas.getAttribute('data-vento') || '0.3');
     var recortes = lerRecortes(canvas.getAttribute('data-recorte'));
-    var raf = null, t = 0;
+    var raf = null, t = 0, ultimo = null;
 
-    function quadro() {
-      t += 0.016;
+    function quadro(ts) {
+      var agora = agoraMs(ts);
+      var k = fatorTempo(ultimo, agora);
+      ultimo = agora;
+      t += 0.016 * k;
       ctx.clearRect(0, 0, larg, alt);
       if (recortes.length) {
         ctx.save();
@@ -55,8 +71,8 @@
       ctx.fillStyle = '#ffffff';
       for (var i = 0; i < flocos.length; i++) {
         var f = flocos[i];
-        f.y += f.vy;
-        f.x += f.vx + vento * f.vy * 0.5 + Math.sin(t + f.fase) * 0.3;
+        f.y += f.vy * k;
+        f.x += (f.vx + vento * f.vy * 0.5 + Math.sin(t + f.fase) * 0.3) * k;
         if (f.y - f.r > alt) { f.y = -f.r; f.x = Math.random() * larg; }
         if (f.x > larg + f.r) f.x = -f.r;
         else if (f.x < -f.r) f.x = larg + f.r;
@@ -75,6 +91,7 @@
       parar: function () {
         if (raf !== null) raiz.cancelAnimationFrame(raf);
         raf = null;
+        ultimo = null;
       }
     };
   }
@@ -92,15 +109,20 @@
         neve: anexar(c, parseInt(c.getAttribute('data-neve') || '150', 10))
       });
     }
+    // começa quando o slide entra; só para depois que o fade de saída terminar
     doc.addEventListener('slide-ativo', function (ev) {
       for (var j = 0; j < controles.length; j++) {
         if (controles[j].slideId === ev.detail.id) controles[j].neve.iniciar();
-        else controles[j].neve.parar();
+      }
+    });
+    doc.addEventListener('slide-inativo', function (ev) {
+      for (var j = 0; j < controles.length; j++) {
+        if (controles[j].slideId === ev.detail.id) controles[j].neve.parar();
       }
     });
   }
 
-  var api = { gerarFlocos: gerarFlocos, lerRecortes: lerRecortes, anexar: anexar, ativarAutomatico: ativarAutomatico };
+  var api = { gerarFlocos: gerarFlocos, lerRecortes: lerRecortes, fatorTempo: fatorTempo, anexar: anexar, ativarAutomatico: ativarAutomatico };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Neve = api;

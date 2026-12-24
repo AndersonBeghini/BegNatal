@@ -24,3 +24,12 @@ test('quantidade máxima de partículas', function () {
   assert.strictEqual(Fogo.limitar(999), 320);
   assert.strictEqual(Fogo.limitar(80), 80);
 });
+test('atualizar: com fator 2 (30 fps) anda o dobro de um quadro a 60 fps', function () {
+  var a = Fogo.novaParticula(function () { return 0.5; }, base);
+  var b = Fogo.novaParticula(function () { return 0.5; }, base);
+  var y0 = a.y;
+  Fogo.atualizar(a, 0, 1); Fogo.atualizar(a, 0, 1);
+  Fogo.atualizar(b, 0, 2);
+  assert.ok(Math.abs((y0 - a.y) - (y0 - b.y)) < 0.2, 'mesma subida');
+  assert.ok(Math.abs(a.vida - b.vida) < 1e-9, 'mesmo envelhecimento');
+});

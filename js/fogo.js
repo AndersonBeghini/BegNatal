@@ -39,12 +39,17 @@
     };
   }
 
-  function atualizar(p, t) {
-    p.x += p.vx + Math.sin(t * 3.2 + p.fase + p.y * 0.03) * 0.6;
-    p.y += p.vy;
-    p.vy *= 0.997;
-    p.vida -= p.taxa;
-    p.r *= 0.986;
+  // k = quantos "quadros de 60 fps" se passaram (1 a 60 fps, 2 a 30 fps): velocidade igual em qualquer aparelho
+  function atualizar(p, t, k) {
+    if (k === undefined) k = 1;
+    for (var i = 0; i < k - 1e-9; i += 1) {
+      var passo = Math.min(1, k - i);
+      p.x += (p.vx + Math.sin(t * 3.2 + p.fase + p.y * 0.03) * 0.6) * passo;
+      p.y += p.vy * passo;
+      p.vy *= Math.pow(0.997, passo);
+      p.vida -= p.taxa * passo;
+      p.r *= Math.pow(0.986, passo);
+    }
   }
 
   function sprite(doc, cores) {
@@ -69,13 +74,19 @@
     var laranja = sprite(doc, [[0, 'rgba(255,210,110,.95)'], [0.3, 'rgba(255,140,30,.7)'], [0.7, 'rgba(220,70,10,.25)'], [1, 'rgba(200,40,0,0)']]);
     var vermelho = sprite(doc, [[0, 'rgba(255,120,40,.7)'], [0.4, 'rgba(200,50,10,.35)'], [1, 'rgba(120,20,0,0)']]);
     var particulas = [];
-    var raf = null, t = 0;
+    var raf = null, t = 0, ultimo = null, sobra = 0;
+    var tempo = raiz.Neve && raiz.Neve.fatorTempo ? raiz.Neve.fatorTempo : function () { return 1; };
 
-    function quadro() {
-      t += 0.016;
+    function quadro(ts) {
+      var agora = typeof ts === 'number' ? ts : new Date().getTime();
+      var k = tempo(ultimo, agora);
+      ultimo = agora;
+      t += 0.016 * k;
       // ritmo de nascimento oscilante: dá o "pulsar" irregular do fogo
       var ritmo = 0.75 + 0.25 * Math.sin(t * 4.7) * Math.sin(t * 2);
-      var nascer = Math.round((quantidade / 46) * ritmo);
+      sobra += (quantidade / 46) * ritmo * k;
+      var nascer = Math.floor(sobra);
+      sobra -= nascer;
       for (var n = 0; n < nascer && particulas.length < quantidade; n++) {
         particulas.push(novaParticula(Math.random, base, t));
       }
@@ -84,7 +95,7 @@
       ctx.globalCompositeOperation = 'lighter';
       for (var i = particulas.length - 1; i >= 0; i--) {
         var p = particulas[i];
-        atualizar(p, t);
+        atualizar(p, t, k);
         if (p.vida <= 0 || p.r < 1) { particulas.splice(i, 1); continue; }
         var img = p.vida > 0.8 ? amarelo : (p.vida > 0.4 ? laranja : vermelho);
         ctx.globalAlpha = Math.min(1, p.vida * 1.5) * 0.44;
@@ -100,7 +111,9 @@
       parar: function () {
         if (raf !== null) raiz.cancelAnimationFrame(raf);
         raf = null;
+        ultimo = null;
         particulas.length = 0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
     };
   }
@@ -117,7 +130,11 @@
     doc.addEventListener('slide-ativo', function (ev) {
       for (var j = 0; j < controles.length; j++) {
         if (controles[j].slideId === ev.detail.id) controles[j].fogo.iniciar();
-        else controles[j].fogo.parar();
+      }
+    });
+    doc.addEventListener('slide-inativo', function (ev) {
+      for (var j = 0; j < controles.length; j++) {
+        if (controles[j].slideId === ev.detail.id) controles[j].fogo.parar();
       }
     });
   }

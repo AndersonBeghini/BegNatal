@@ -31,8 +31,14 @@ html, body {
   transition: opacity 1s ease;
 }
 
-.slide.ativo {
+/* O slide que entra aparece por cima (fade de 1 s); o que sai fica visível por baixo, ainda animando */
+.slide.visivel {
   opacity: 1;
+  z-index: 2;
+}
+.slide.saindo {
+  opacity: 1;
+  z-index: 1;
 }
 
 .slide > svg {
