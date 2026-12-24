@@ -19,6 +19,8 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`).
 - `js/fogo.js`: o fogo de partículas em canvas (`<canvas class="fogo" data-base="x0,x1,y" data-altura data-quantidade data-jatos>`). A constante `VELOCIDADE` controla o ritmo.
 - `ferramentas/otimizar.py`: gera as imagens de `img/` a partir de `imagens/` e cria `slide05-semfogo.jpg`, a foto com as chamas apagadas.
+- `js/tv.js`: cuidados com a TV. Usa a Wake Lock API e, como reserva, um vídeo mudo em loop (`media/keepalive.*`, do NoSleep.js, licença MIT) para impedir o protetor de tela. OK, Enter ou clique colocam em tela cheia, e o cursor some depois de 3 s.
+- `vercel.json` e `.vercelignore`: o site é estático, sem build; só os arquivos do site são publicados.
 - `tests/`: testes da lógica, com `node --test`.
 
 ## Como testar
