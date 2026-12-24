@@ -1,0 +1,85 @@
+/* Slide 2 — Lua vista da casa, com o trenó do Papai Noel cruzando na frente da lua */
+
+#slide02 .halo {
+  position: absolute;
+  left: 1238px;
+  top: 308px;
+  width: 760px;
+  height: 760px;
+  margin: -380px 0 0 -380px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, circle, rgba(255,248,220,0) 24%, rgba(255,246,215,.35) 27%, rgba(200,215,255,.12) 45%, rgba(200,215,255,0) 70%);
+  background: radial-gradient(circle at center, rgba(255,248,220,0) 24%, rgba(255,246,215,.35) 27%, rgba(200,215,255,.12) 45%, rgba(200,215,255,0) 70%);
+  opacity: .6;
+}
+
+#slide02 .janela {
+  position: absolute;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,200,110,.75) 0, rgba(255,170,70,.25) 45%, rgba(255,150,50,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(255,200,110,.75) 0, rgba(255,170,70,.25) 45%, rgba(255,150,50,0) 70%);
+  opacity: .4;
+}
+
+#slide02 .luz { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+#slide02 .brilho.estrela { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+
+#slide02 .fumaca {
+  position: absolute;
+  left: 815px;
+  top: 560px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, circle, rgba(235,240,250,.45) 0, rgba(235,240,250,0) 70%);
+  background: radial-gradient(circle at center, rgba(235,240,250,.45) 0, rgba(235,240,250,0) 70%);
+  opacity: 0;
+}
+
+#slide02.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+#slide02.ativo .halo { -webkit-animation: s2-halo 5s ease-in-out infinite alternate; animation: s2-halo 5s ease-in-out infinite alternate; }
+#slide02.ativo .janela { -webkit-animation: s2-tremular 1.7s ease-in-out infinite alternate; animation: s2-tremular 1.7s ease-in-out infinite alternate; }
+#slide02.ativo .janela:nth-of-type(2n) { -webkit-animation-duration: 2.3s; animation-duration: 2.3s; -webkit-animation-delay: -.8s; animation-delay: -.8s; }
+#slide02.ativo .luz.l1 { -webkit-animation: brilho-piscar 1.6s ease-in-out infinite; animation: brilho-piscar 1.6s ease-in-out infinite; }
+#slide02.ativo .luz.l2 { -webkit-animation: brilho-piscar 1.6s ease-in-out -.53s infinite; animation: brilho-piscar 1.6s ease-in-out -.53s infinite; }
+#slide02.ativo .luz.l3 { -webkit-animation: brilho-piscar 1.6s ease-in-out -1.06s infinite; animation: brilho-piscar 1.6s ease-in-out -1.06s infinite; }
+#slide02.ativo .brilho.estrela { -webkit-animation: brilho-piscar 3.4s ease-in-out infinite; animation: brilho-piscar 3.4s ease-in-out infinite; }
+#slide02.ativo .brilho.estrela:nth-of-type(2n) { -webkit-animation-duration: 4.4s; animation-duration: 4.4s; -webkit-animation-delay: -1.5s; animation-delay: -1.5s; }
+#slide02.ativo .fumaca.f1 { -webkit-animation: s2-fumaca 6s ease-out infinite; animation: s2-fumaca 6s ease-out infinite; }
+#slide02.ativo .fumaca.f2 { -webkit-animation: s2-fumaca 6s ease-out 1.5s infinite; animation: s2-fumaca 6s ease-out 1.5s infinite; }
+#slide02.ativo .fumaca.f3 { -webkit-animation: s2-fumaca 6s ease-out 3s infinite; animation: s2-fumaca 6s ease-out 3s infinite; }
+#slide02.ativo .fumaca.f4 { -webkit-animation: s2-fumaca 6s ease-out 4.5s infinite; animation: s2-fumaca 6s ease-out 4.5s infinite; }
+
+/* Trenó: cruza a lua de esquerda para a direita, passando pelo centro dela aos 10 s */
+#slide02 .treno { opacity: 0; }
+#slide02.ativo .treno { -webkit-animation: s2-treno 20s linear both; animation: s2-treno 20s linear both; }
+#slide02 .treno .rastro { left: -300px; width: 315px; }
+
+@-webkit-keyframes s2-treno {
+  0%, 22% { opacity: 0; -webkit-transform: translate(420px, 430px) scale(1.4); }
+  27% { opacity: 1; }
+  50% { -webkit-transform: translate(1085px, 280px) scale(1.5); }
+  73% { opacity: 1; }
+  80%, 100% { opacity: 0; -webkit-transform: translate(1650px, 130px) scale(1.6); }
+}
+@keyframes s2-treno {
+  0%, 22% { opacity: 0; transform: translate(420px, 430px) scale(1.4); }
+  27% { opacity: 1; }
+  50% { transform: translate(1085px, 280px) scale(1.5); }
+  73% { opacity: 1; }
+  80%, 100% { opacity: 0; transform: translate(1650px, 130px) scale(1.6); }
+}
+@-webkit-keyframes s2-halo { from { opacity: .35; -webkit-transform: scale(.97); } to { opacity: .8; -webkit-transform: scale(1.03); } }
+@keyframes s2-halo { from { opacity: .35; transform: scale(.97); } to { opacity: .8; transform: scale(1.03); } }
+@-webkit-keyframes s2-tremular { from { opacity: .25; } to { opacity: .6; } }
+@keyframes s2-tremular { from { opacity: .25; } to { opacity: .6; } }
+@-webkit-keyframes s2-fumaca {
+  0% { opacity: 0; -webkit-transform: translate(0, 0) scale(.5); }
+  15% { opacity: .9; }
+  100% { opacity: 0; -webkit-transform: translate(-170px, -230px) scale(2.4); }
+}
+@keyframes s2-fumaca {
+  0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  15% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-170px, -230px) scale(2.4); }
+}

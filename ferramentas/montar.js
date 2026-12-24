@@ -1,5 +1,6 @@
 /* Monta o index.html a partir de ferramentas/index.modelo.html e slides/slideNN.html.
  * Marcadores aceitos nos fragmentos:
+ *   <!--TRENO-->                                   → silhueta do trenó com renas (ferramentas/treno.html)
  *   <!--ESTRELAS n=90 x=0-1920 y=0-520 seed=11-->  → estrelas determinísticas (classes e1/e2/e3)
  */
 var fs = require('fs');
@@ -40,8 +41,11 @@ function estrelas(attrs) {
   return '<g fill="#fff">' + out.join('') + '</g>';
 }
 
+var TRENO = fs.readFileSync(path.join(__dirname, 'treno.html'), 'utf8').trim();
+
 function processar(fragmento) {
-  return fragmento.replace(/<!--ESTRELAS([^>]*)-->/g, function (_, args) {
+  return fragmento
+    .replace(/<!--TRENO-->/g, '<div class="treno">' + TRENO + '</div>').replace(/<!--ESTRELAS([^>]*)-->/g, function (_, args) {
     var attrs = {};
     args.trim().split(/\s+/).forEach(function (kv) { var p = kv.split('='); if (p[0]) attrs[p[0]] = p[1]; });
     return estrelas(attrs);
