@@ -63,3 +63,50 @@ html, body {
 body.sem-cursor, body.sem-cursor * {
   cursor: none !important;
 }
+
+/* ===== Peças reutilizáveis das cenas com imagem ===== */
+.camera {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  -webkit-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
+}
+.camera .fundo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+
+/* Brilho de estrela/luz: posicionado com left/top (centro) e tamanho via width/height */
+.brilho {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, circle, rgba(255,255,255,1) 0, rgba(255,255,255,.55) 12%, rgba(200,220,255,0) 60%);
+  background: radial-gradient(circle at center, rgba(255,255,255,1) 0, rgba(255,255,255,.55) 12%, rgba(200,220,255,0) 60%);
+  opacity: 0;
+}
+.brilho.quente {
+  background: -webkit-radial-gradient(center, circle, rgba(255,250,220,1) 0, rgba(255,210,120,.6) 15%, rgba(255,170,60,0) 60%);
+  background: radial-gradient(circle at center, rgba(255,250,220,1) 0, rgba(255,210,120,.6) 15%, rgba(255,170,60,0) 60%);
+}
+
+@-webkit-keyframes camera-aproxima { from { -webkit-transform: scale(1); } to { -webkit-transform: scale(1.08); } }
+@keyframes camera-aproxima { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+@-webkit-keyframes brilho-piscar {
+  0%, 100% { opacity: 0; -webkit-transform: scale(.4); }
+  50% { opacity: 1; -webkit-transform: scale(1); }
+}
+@keyframes brilho-piscar {
+  0%, 100% { opacity: 0; transform: scale(.4); }
+  50% { opacity: 1; transform: scale(1); }
+}

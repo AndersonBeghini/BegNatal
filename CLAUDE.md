@@ -35,7 +35,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 
 ## Progresso das cenas
 
-- [ ] 1 Pinheiros com neve
+- [x] 1 Pinheiros com neve (foto + neve, névoa, estrelas, trenó ao longe)
 - [ ] 2 Lua e trenó
 - [ ] 3 Árvore com luzes
 - [ ] 4 Sagrada Família

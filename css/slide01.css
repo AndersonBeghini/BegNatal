@@ -1,0 +1,78 @@
+/* Slide 1 — Pinheiros com neve caindo (foto + neve, névoa, estrelas e câmera) */
+
+#slide01 .nevoa {
+  position: absolute;
+  left: 420px;
+  width: 1000px;
+  height: 200px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(220,232,255,.55) 0, rgba(220,232,255,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(220,232,255,.55) 0, rgba(220,232,255,0) 70%);
+  opacity: .7;
+}
+#slide01 .nevoa.n1 { top: 560px; }
+#slide01 .nevoa.n2 { top: 600px; left: 760px; width: 900px; opacity: .5; }
+
+#slide01.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+#slide01.ativo .nevoa.n1 { -webkit-animation: s1-nevoa 20s ease-in-out both; animation: s1-nevoa 20s ease-in-out both; }
+#slide01.ativo .nevoa.n2 { -webkit-animation: s1-nevoa 20s ease-in-out reverse both; animation: s1-nevoa 20s ease-in-out reverse both; }
+
+#slide01.ativo .brilho { -webkit-animation: brilho-piscar 3.2s ease-in-out infinite; animation: brilho-piscar 3.2s ease-in-out infinite; }
+#slide01.ativo .brilho:nth-of-type(2n) { -webkit-animation-duration: 4.1s; animation-duration: 4.1s; -webkit-animation-delay: 1.1s; animation-delay: 1.1s; }
+#slide01.ativo .brilho:nth-of-type(3n) { -webkit-animation-duration: 2.7s; animation-duration: 2.7s; -webkit-animation-delay: 2s; animation-delay: 2s; }
+
+@-webkit-keyframes s1-nevoa { from { -webkit-transform: translateX(-120px); } to { -webkit-transform: translateX(120px); } }
+@keyframes s1-nevoa { from { transform: translateX(-120px); } to { transform: translateX(120px); } }
+
+/* ===== Trenó do Papai Noel passando ao longe ===== */
+#slide01 .treno {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 330px;
+  height: 60px;
+  opacity: 0;
+}
+#slide01 .treno svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#slide01 .treno .rastro {
+  position: absolute;
+  left: -260px;
+  top: 44px;
+  width: 275px;
+  height: 6px;
+  border-radius: 3px;
+  background: -webkit-linear-gradient(left, rgba(255,215,120,0) 0, rgba(255,220,140,.3) 60%, rgba(255,240,200,.85) 100%);
+  background: linear-gradient(to right, rgba(255,215,120,0) 0, rgba(255,220,140,.3) 60%, rgba(255,240,200,.85) 100%);
+  box-shadow: 0 0 10px rgba(255,220,140,.5);
+}
+#slide01 .rena { -webkit-transform-origin: 30px 22px; transform-origin: 30px 22px; }
+
+#slide01.ativo .treno { -webkit-animation: s1-treno 20s linear both; animation: s1-treno 20s linear both; }
+#slide01.ativo .treno .rastro { -webkit-animation: s1-rastro .6s ease-in-out infinite alternate; animation: s1-rastro .6s ease-in-out infinite alternate; }
+#slide01.ativo .rena.r1 { -webkit-animation: s1-galope .5s ease-in-out infinite alternate; animation: s1-galope .5s ease-in-out infinite alternate; }
+#slide01.ativo .rena.r2 { -webkit-animation: s1-galope .5s ease-in-out -.25s infinite alternate; animation: s1-galope .5s ease-in-out -.25s infinite alternate; }
+#slide01.ativo .treno .nariz { -webkit-animation: s1-nariz 1s ease-in-out infinite alternate; animation: s1-nariz 1s ease-in-out infinite alternate; }
+
+/* Entra entre os pinheiros, sobe suavemente pelo céu e some à direita (de 3 s a 17 s) */
+@-webkit-keyframes s1-treno {
+  0%, 15% { opacity: 0; -webkit-transform: translate(470px, 360px) scale(.55); }
+  20% { opacity: .95; }
+  40% { -webkit-transform: translate(800px, 300px) scale(.62); }
+  60% { -webkit-transform: translate(1100px, 270px) scale(.68); }
+  80% { opacity: .95; }
+  85%, 100% { opacity: 0; -webkit-transform: translate(1480px, 210px) scale(.74); }
+}
+@keyframes s1-treno {
+  0%, 15% { opacity: 0; transform: translate(470px, 360px) scale(.55); }
+  20% { opacity: .95; }
+  40% { transform: translate(800px, 300px) scale(.62); }
+  60% { transform: translate(1100px, 270px) scale(.68); }
+  80% { opacity: .95; }
+  85%, 100% { opacity: 0; transform: translate(1480px, 210px) scale(.74); }
+}
+@-webkit-keyframes s1-galope { from { -webkit-transform: translateY(-2px) rotate(-3deg); } to { -webkit-transform: translateY(2px) rotate(3deg); } }
+@keyframes s1-galope { from { transform: translateY(-2px) rotate(-3deg); } to { transform: translateY(2px) rotate(3deg); } }
+@-webkit-keyframes s1-rastro { from { opacity: .55; } to { opacity: 1; } }
+@keyframes s1-rastro { from { opacity: .55; } to { opacity: 1; } }
+@-webkit-keyframes s1-nariz { from { opacity: .6; } to { opacity: 1; } }
+@keyframes s1-nariz { from { opacity: .6; } to { opacity: 1; } }
