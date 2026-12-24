@@ -122,7 +122,75 @@ def slide06_vidro():
     print('slide06-vidro.png')
 
 
+def preencher(crop, m, raio=18):
+    """Preenche a área da máscara m com a média dos pixels ao redor (convolução normalizada)."""
+    from PIL import ImageFilter, ImageChops
+    fora = ImageChops.invert(m)
+    num = Image.composite(crop, Image.new('RGB', crop.size, 0), fora).filter(ImageFilter.GaussianBlur(raio))
+    den = fora.filter(ImageFilter.GaussianBlur(raio))
+    pn, pd = num.load(), den.load()
+    fundo = Image.new('RGB', crop.size)
+    pf = fundo.load()
+    for y in range(crop.height):
+        for x in range(crop.width):
+            d = max(pd[x, y], 1) / 255
+            r, g, b = pn[x, y]
+            pf[x, y] = (min(255, int(r / d)), min(255, int(g / d)), min(255, int(b / d)))
+    return Image.composite(fundo, crop, m)
+
+
+def preencher_linhas(crop, m):
+    """Preenche a máscara linha a linha, interpolando entre os pixels livres à esquerda e à direita
+    (bom para céu, que varia na vertical)."""
+    out = crop.copy()
+    po, pm = out.load(), m.load()
+    w, h = crop.size
+    for y in range(h):
+        x = 0
+        while x < w:
+            if pm[x, y] < 128:
+                x += 1
+                continue
+            ini = x
+            while x < w and pm[x, y] >= 128:
+                x += 1
+            fim = x  # [ini, fim) mascarado
+            esq = po[ini - 1, y] if ini > 0 else (po[fim, y] if fim < w else (200, 190, 200))
+            dir_ = po[fim, y] if fim < w else esq
+            n = fim - ini + 1
+            for i in range(ini, fim):
+                t = (i - ini + 1) / n
+                po[i, y] = tuple(int(esq[c] * (1 - t) + dir_[c] * t) for c in range(3))
+    return out
+
+
+def slide09_braco():
+    """Separa a parte de cima do braço que acena (graveto + luva) e apaga-a da foto."""
+    from PIL import ImageFilter
+    caixa = (900, 280, 1090, 446)
+    im = Image.open(os.path.join(DEST, 'slide09.jpg')).convert('RGB')
+    crop = im.crop(caixa)
+    w, h = crop.size
+    m = Image.new('L', (w, h), 0)
+    pc, pm = crop.load(), m.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b = pc[x, y]
+            lum = 0.3 * r + 0.59 * g + 0.11 * b
+            if lum < 178 or r - g > 60:
+                pm[x, y] = 255
+    m = m.filter(ImageFilter.MedianFilter(3))
+    recorte = crop.copy()
+    recorte.putalpha(m.filter(ImageFilter.GaussianBlur(0.8)))
+    recorte.save(os.path.join(DEST, 'slide09-braco.png'), optimize=True)
+    apagar = m.filter(ImageFilter.MaxFilter(9))
+    im.paste(preencher_linhas(crop, apagar), caixa[:2])
+    im.save(os.path.join(DEST, 'slide09-base.jpg'), quality=86, optimize=True, progressive=True)
+    print('slide09-braco.png, slide09-base.jpg')
+
+
 if __name__ == '__main__':
     main()
     slide05_sem_fogo()
     slide06_vidro()
+    slide09_braco()
