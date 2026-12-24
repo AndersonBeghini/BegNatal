@@ -46,4 +46,4 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - [x] 7 Noel descendo a lareira (recorte img/slide07-noel.png desce clipado pela boca da lareira, pousa e dá um passo à frente). **PENDENTE: o usuário quer revisitar este slide mais tarde** (possível nova imagem do Noel em pé).
 - [x] 8 Reis Magos (estrela com raios e feixe, vento de areia, câmera acompanha a caravana)
 - [x] 9 Boneco de neve (braço recortado img/slide09-braco.png acenando sobre img/slide09-base.jpg, neve, cristais)
-- [ ] 10 Guirlanda e Feliz Natal
+- [x] 10 Guirlanda e Feliz Natal (luzes, bokeh, texto escrito em Great Vibes com brilho e reflexo; fonte em fontes/)

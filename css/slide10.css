@@ -1,0 +1,121 @@
+/* Slide 10 — Guirlanda no alto e "Feliz Natal!" embaixo */
+
+@font-face {
+  font-family: 'Great Vibes';
+  src: url(../fontes/GreatVibes-Regular.ttf) format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+#slide10 .camera { -webkit-transform-origin: 50% 35%; transform-origin: 50% 35%; }
+#slide10 .luz { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+
+/* Partículas douradas desfocadas flutuando */
+#slide10 .bokeh {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, circle, rgba(255,215,130,.55) 0, rgba(255,200,100,.2) 50%, rgba(255,190,90,0) 70%);
+  background: radial-gradient(circle at center, rgba(255,215,130,.55) 0, rgba(255,200,100,.2) 50%, rgba(255,190,90,0) 70%);
+  opacity: 0;
+}
+#slide10 .bokeh.b2 { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+#slide10 .bokeh.b3 { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+
+/* Texto */
+#slide10 .mensagem {
+  position: absolute;
+  left: 0;
+  top: 810px;
+  width: 1920px;
+  height: 270px;
+}
+#slide10 .texto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 270px;
+  line-height: 250px;
+  text-align: center;
+  font-family: 'Great Vibes', 'Brush Script MT', cursive;
+  font-size: 210px;
+  white-space: nowrap;
+}
+#slide10 .ouro {
+  color: #e9c46a;
+  background: -webkit-linear-gradient(top, #fff1c1 0%, #f3d27a 35%, #c9952e 65%, #f7dc8f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#slide10 .brilho-texto {
+  color: rgba(255,200,90,0);
+  text-shadow: 0 0 30px rgba(255,190,80,.85), 0 0 70px rgba(255,160,40,.5);
+  opacity: 0;
+}
+/* Revela o texto da esquerda para a direita, como se fosse escrito */
+#slide10 .revelar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 270px;
+  overflow: hidden;
+}
+/* Reflexo de luz que atravessa o texto */
+#slide10 .reflexo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 270px;
+  overflow: hidden;
+  opacity: 0;
+}
+#slide10 .ouro-claro {
+  color: #fff;
+  background: -webkit-linear-gradient(left, rgba(255,255,255,0) 40%, rgba(255,255,240,.95) 50%, rgba(255,255,255,0) 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 1920px 270px;
+}
+#slide10 .faisca-texto { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+
+#slide10.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+#slide10.ativo .luz.l1 { -webkit-animation: brilho-piscar 1.6s ease-in-out infinite; animation: brilho-piscar 1.6s ease-in-out infinite; }
+#slide10.ativo .luz.l2 { -webkit-animation: brilho-piscar 1.6s ease-in-out -.53s infinite; animation: brilho-piscar 1.6s ease-in-out -.53s infinite; }
+#slide10.ativo .luz.l3 { -webkit-animation: brilho-piscar 1.6s ease-in-out -1.06s infinite; animation: brilho-piscar 1.6s ease-in-out -1.06s infinite; }
+#slide10.ativo .bokeh { -webkit-animation: s10-bokeh 9s ease-in-out infinite; animation: s10-bokeh 9s ease-in-out infinite; }
+#slide10.ativo .bokeh.b2 { -webkit-animation-duration: 12s; animation-duration: 12s; -webkit-animation-delay: -4s; animation-delay: -4s; }
+#slide10.ativo .bokeh.b3 { -webkit-animation-duration: 7s; animation-duration: 7s; -webkit-animation-delay: -2s; animation-delay: -2s; }
+#slide10.ativo .bokeh.b4 { -webkit-animation-delay: -6s; animation-delay: -6s; }
+
+#slide10.ativo .revelar { -webkit-animation: s10-revelar 20s linear both; animation: s10-revelar 20s linear both; }
+#slide10.ativo .brilho-texto { -webkit-animation: s10-brilho 20s ease-in-out both; animation: s10-brilho 20s ease-in-out both; }
+#slide10.ativo .reflexo { -webkit-animation: s10-reflexo-op 20s linear both; animation: s10-reflexo-op 20s linear both; }
+#slide10.ativo .ouro-claro { -webkit-animation: s10-reflexo 4s ease-in-out 5s infinite; animation: s10-reflexo 4s ease-in-out 5s infinite; }
+#slide10.ativo .faisca-texto { -webkit-animation: s10-faisca 2.4s ease-in-out 4.5s infinite; animation: s10-faisca 2.4s ease-in-out 4.5s infinite; }
+#slide10.ativo .faisca-texto.f2 { -webkit-animation-delay: 5.3s; animation-delay: 5.3s; }
+#slide10.ativo .faisca-texto.f3 { -webkit-animation-delay: 6.1s; animation-delay: 6.1s; }
+
+@-webkit-keyframes s10-bokeh { 0%, 100% { opacity: 0; -webkit-transform: translate(0, 0); } 50% { opacity: .9; -webkit-transform: translate(20px, -90px); } }
+@keyframes s10-bokeh { 0%, 100% { opacity: 0; transform: translate(0, 0); } 50% { opacity: .9; transform: translate(20px, -90px); } }
+
+/* "Escrita" de 1,5 s a 4,5 s: a janela que mostra o texto cresce da esquerda para a direita */
+@-webkit-keyframes s10-revelar { 0%, 7.5% { width: 480px; } 22.5%, 100% { width: 1500px; } }
+@keyframes s10-revelar { 0%, 7.5% { width: 480px; } 22.5%, 100% { width: 1500px; } }
+
+/* Brilho dourado atrás do texto: acende quando a escrita termina e pulsa suavemente */
+@-webkit-keyframes s10-brilho { 0%, 20% { opacity: 0; } 28% { opacity: 1; } 50% { opacity: .55; } 70% { opacity: 1; } 85% { opacity: .6; } 100% { opacity: .9; } }
+@keyframes s10-brilho { 0%, 20% { opacity: 0; } 28% { opacity: 1; } 50% { opacity: .55; } 70% { opacity: 1; } 85% { opacity: .6; } 100% { opacity: .9; } }
+
+/* Reflexo de luz atravessando as letras (a partir de 5 s, a cada 4 s) */
+@-webkit-keyframes s10-reflexo-op { 0%, 24% { opacity: 0; } 25%, 100% { opacity: 1; } }
+@keyframes s10-reflexo-op { 0%, 24% { opacity: 0; } 25%, 100% { opacity: 1; } }
+@-webkit-keyframes s10-reflexo { 0% { background-position: -1100px 0; } 60%, 100% { background-position: 1100px 0; } }
+@keyframes s10-reflexo { 0% { background-position: -1100px 0; } 60%, 100% { background-position: 1100px 0; } }
+
+@-webkit-keyframes s10-faisca { 0%, 100% { opacity: 0; -webkit-transform: scale(.2) rotate(0deg); } 50% { opacity: 1; -webkit-transform: scale(1.2) rotate(45deg); } }
+@keyframes s10-faisca { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
