@@ -1,0 +1,110 @@
+/* Slide 4 — Sagrada Família e o menino Jesus na manjedoura */
+
+#slide04 .camera { -webkit-transform-origin: 52% 62%; transform-origin: 52% 62%; }
+
+#slide04 .estrela-belem { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+#slide04 .brilho.ceu { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+#slide04 .chama { width: 90px; height: 90px; margin: -45px 0 0 -45px; }
+#slide04 .chama.c2 { width: 130px; height: 130px; margin: -65px 0 0 -65px; }
+
+/* Raios em cruz da estrela */
+#slide04 .raios-estrela {
+  position: absolute;
+  left: 1333px;
+  top: 135px;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+}
+#slide04 .raios-estrela:before, #slide04 .raios-estrela:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 208px;
+  width: 420px;
+  height: 4px;
+  background: -webkit-linear-gradient(left, rgba(255,250,230,0) 0, rgba(255,252,240,1) 50%, rgba(255,250,230,0) 100%);
+  background: linear-gradient(to right, rgba(255,250,230,0) 0, rgba(255,252,240,1) 50%, rgba(255,250,230,0) 100%);
+}
+#slide04 .raios-estrela:after { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
+
+/* Feixe de luz descendo da estrela até a manjedoura */
+#slide04 .feixe {
+  position: absolute;
+  left: 1243px;
+  top: 135px;
+  width: 180px;
+  height: 720px;
+  -webkit-transform-origin: 50% 0;
+  transform-origin: 50% 0;
+  -webkit-transform: rotate(33deg);
+  transform: rotate(33deg);
+  background: -webkit-linear-gradient(left, rgba(255,245,215,0) 0, rgba(255,245,215,.28) 50%, rgba(255,245,215,0) 100%);
+  background: linear-gradient(to right, rgba(255,245,215,0) 0, rgba(255,245,215,.28) 50%, rgba(255,245,215,0) 100%);
+  opacity: .5;
+}
+
+/* Luz suave sobre o menino Jesus */
+#slide04 .divino {
+  position: absolute;
+  left: 960px;
+  top: 715px;
+  width: 520px;
+  height: 340px;
+  margin: -170px 0 0 -260px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,248,225,.55) 0, rgba(255,240,200,.18) 45%, rgba(255,235,190,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(255,248,225,.55) 0, rgba(255,240,200,.18) 45%, rgba(255,235,190,0) 70%);
+  opacity: .5;
+}
+
+/* Partículas de luz flutuando no feixe */
+#slide04 .particula {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fffbe9;
+  box-shadow: 0 0 8px 2px rgba(255,245,210,.85);
+  opacity: 0;
+}
+
+#slide04.ativo .camera { -webkit-animation: s4-camera 20s ease-out both; animation: s4-camera 20s ease-out both; }
+#slide04.ativo .estrela-belem { -webkit-animation: s4-pulsar 3s ease-in-out infinite alternate; animation: s4-pulsar 3s ease-in-out infinite alternate; }
+#slide04.ativo .raios-estrela { -webkit-animation: s4-raios 20s linear both; animation: s4-raios 20s linear both; }
+#slide04.ativo .feixe { -webkit-animation: s4-feixe 4s ease-in-out infinite alternate; animation: s4-feixe 4s ease-in-out infinite alternate; }
+#slide04.ativo .divino { -webkit-animation: s4-divino 4s ease-in-out infinite alternate; animation: s4-divino 4s ease-in-out infinite alternate; }
+#slide04.ativo .chama.c1 { -webkit-animation: s4-chama .35s ease-in-out infinite alternate; animation: s4-chama .35s ease-in-out infinite alternate; }
+#slide04.ativo .chama.c2 { -webkit-animation: s4-chama .45s ease-in-out -.2s infinite alternate; animation: s4-chama .45s ease-in-out -.2s infinite alternate; }
+#slide04.ativo .chama.c3 { -webkit-animation: s4-chama .3s ease-in-out -.1s infinite alternate; animation: s4-chama .3s ease-in-out -.1s infinite alternate; }
+#slide04.ativo .brilho.ceu { -webkit-animation: brilho-piscar 3.5s ease-in-out infinite; animation: brilho-piscar 3.5s ease-in-out infinite; }
+#slide04.ativo .brilho.ceu:nth-of-type(2n) { -webkit-animation-duration: 4.6s; animation-duration: 4.6s; -webkit-animation-delay: -2s; animation-delay: -2s; }
+#slide04.ativo .particula { -webkit-animation: s4-particula 6s ease-in-out infinite; animation: s4-particula 6s ease-in-out infinite; }
+#slide04.ativo .particula.p2 { -webkit-animation-delay: -1.5s; animation-delay: -1.5s; }
+#slide04.ativo .particula.p3 { -webkit-animation-delay: -3s; animation-delay: -3s; -webkit-animation-duration: 7.5s; animation-duration: 7.5s; }
+#slide04.ativo .particula.p4 { -webkit-animation-delay: -4.5s; animation-delay: -4.5s; -webkit-animation-duration: 8s; animation-duration: 8s; }
+
+@-webkit-keyframes s4-camera { from { -webkit-transform: scale(1); } to { -webkit-transform: scale(1.1); } }
+@keyframes s4-camera { from { transform: scale(1); } to { transform: scale(1.1); } }
+@-webkit-keyframes s4-pulsar { from { opacity: .55; -webkit-transform: scale(.85); } to { opacity: 1; -webkit-transform: scale(1.2); } }
+@keyframes s4-pulsar { from { opacity: .55; transform: scale(.85); } to { opacity: 1; transform: scale(1.2); } }
+@-webkit-keyframes s4-raios { from { opacity: .7; -webkit-transform: rotate(0deg); } to { opacity: .7; -webkit-transform: rotate(60deg); } }
+@keyframes s4-raios { from { opacity: .7; transform: rotate(0deg); } to { opacity: .7; transform: rotate(60deg); } }
+@-webkit-keyframes s4-feixe { from { opacity: .25; } to { opacity: .8; } }
+@keyframes s4-feixe { from { opacity: .25; } to { opacity: .8; } }
+@-webkit-keyframes s4-divino { from { opacity: .3; -webkit-transform: scale(.95); } to { opacity: .8; -webkit-transform: scale(1.05); } }
+@keyframes s4-divino { from { opacity: .3; transform: scale(.95); } to { opacity: .8; transform: scale(1.05); } }
+@-webkit-keyframes s4-chama { from { opacity: .45; -webkit-transform: scale(.85); } to { opacity: .95; -webkit-transform: scale(1.1); } }
+@keyframes s4-chama { from { opacity: .45; transform: scale(.85); } to { opacity: .95; transform: scale(1.1); } }
+@-webkit-keyframes s4-particula {
+  0% { opacity: 0; -webkit-transform: translate(0, 0); }
+  30% { opacity: 1; }
+  70% { opacity: .8; }
+  100% { opacity: 0; -webkit-transform: translate(-30px, 60px); }
+}
+@keyframes s4-particula {
+  0% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 1; }
+  70% { opacity: .8; }
+  100% { opacity: 0; transform: translate(-30px, 60px); }
+}
