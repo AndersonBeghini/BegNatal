@@ -1,0 +1,78 @@
+/* Slide 6 — Sala: árvore à direita com presentes, janela grande à esquerda com neve caindo lá fora */
+
+#slide06 .camera { -webkit-transform-origin: 45% 50%; transform-origin: 45% 50%; }
+
+/* Neve só nos vidros: máscara gerada da foto (img/slide06-vidro.png) */
+#slide06 canvas.neve.vidro {
+  left: 100px;
+  top: 0;
+  -webkit-mask-position: -100px 0;
+  mask-position: -100px 0;
+  -webkit-mask-image: url(../img/slide06-vidro.png);
+  mask-image: url(../img/slide06-vidro.png);
+  -webkit-mask-size: 1920px 1080px;
+  mask-size: 1920px 1080px;
+}
+
+#slide06 .luz { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+
+/* Pisca-pisca igual ao do slide 3: brilho e escurecida alternados */
+#slide06 .aura-arvore, #slide06 .sombra-arvore {
+  position: absolute;
+  left: 1640px;
+  top: 470px;
+  width: 760px;
+  height: 960px;
+  margin: -480px 0 0 -380px;
+  border-radius: 50%;
+  opacity: 0;
+}
+#slide06 .aura-arvore {
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,200,110,.3) 0, rgba(255,180,80,.1) 40%, rgba(255,160,60,0) 65%);
+  background: radial-gradient(ellipse at center, rgba(255,200,110,.3) 0, rgba(255,180,80,.1) 40%, rgba(255,160,60,0) 65%);
+}
+#slide06 .sombra-arvore {
+  background: -webkit-radial-gradient(center, ellipse, rgba(20,10,0,.45) 0, rgba(20,10,0,.25) 45%, rgba(20,10,0,0) 68%);
+  background: radial-gradient(ellipse at center, rgba(20,10,0,.45) 0, rgba(20,10,0,.25) 45%, rgba(20,10,0,0) 68%);
+}
+
+/* Vapor do chocolate quente */
+#slide06 .vapor {
+  position: absolute;
+  left: 868px;
+  top: 680px;
+  width: 36px;
+  height: 60px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,255,255,.4) 0, rgba(255,255,255,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.4) 0, rgba(255,255,255,0) 70%);
+  opacity: 0;
+}
+
+#slide06.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+#slide06.ativo .luz.l1 { -webkit-animation: s6-pisca 1.8s steps(1) infinite; animation: s6-pisca 1.8s steps(1) infinite; }
+#slide06.ativo .luz.l2 { -webkit-animation: s6-pisca 1.8s steps(1) -.45s infinite; animation: s6-pisca 1.8s steps(1) -.45s infinite; }
+#slide06.ativo .luz.l3 { -webkit-animation: s6-pisca 1.8s steps(1) -.9s infinite; animation: s6-pisca 1.8s steps(1) -.9s infinite; }
+#slide06.ativo .luz.l4 { -webkit-animation: s6-pisca 1.8s steps(1) -1.35s infinite; animation: s6-pisca 1.8s steps(1) -1.35s infinite; }
+#slide06.ativo .aura-arvore { -webkit-animation: s6-aura 1.8s ease-in-out infinite; animation: s6-aura 1.8s ease-in-out infinite; }
+#slide06.ativo .sombra-arvore { -webkit-animation: s6-sombra 1.8s ease-in-out infinite; animation: s6-sombra 1.8s ease-in-out infinite; }
+#slide06.ativo .vapor.v1 { -webkit-animation: s6-vapor 4s ease-out infinite; animation: s6-vapor 4s ease-out infinite; }
+#slide06.ativo .vapor.v2 { -webkit-animation: s6-vapor 4s ease-out -1.3s infinite; animation: s6-vapor 4s ease-out -1.3s infinite; }
+#slide06.ativo .vapor.v3 { -webkit-animation: s6-vapor 4s ease-out -2.6s infinite; animation: s6-vapor 4s ease-out -2.6s infinite; }
+
+@-webkit-keyframes s6-pisca { 0% { opacity: 1; -webkit-transform: scale(1); } 50% { opacity: 0; -webkit-transform: scale(.5); } }
+@keyframes s6-pisca { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0; transform: scale(.5); } }
+@-webkit-keyframes s6-aura { 0%, 100% { opacity: .8; } 50% { opacity: .1; } }
+@keyframes s6-aura { 0%, 100% { opacity: .8; } 50% { opacity: .1; } }
+@-webkit-keyframes s6-sombra { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes s6-sombra { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@-webkit-keyframes s6-vapor {
+  0% { opacity: 0; -webkit-transform: translate(0, 0) scale(.6); }
+  25% { opacity: .9; }
+  100% { opacity: 0; -webkit-transform: translate(-10px, -110px) scale(1.6, 2); }
+}
+@keyframes s6-vapor {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-10px, -110px) scale(1.6, 2); }
+}

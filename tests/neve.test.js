@@ -17,3 +17,9 @@ test('gerarFlocos: limites', function () {
 test('gerarFlocos: máximo 250', function () {
   assert.strictEqual(Neve.gerarFlocos(999, 100, 50, Math.random).length, 250);
 });
+test('lerRecortes: retângulos "x,y,w,h;..."', function () {
+  assert.deepStrictEqual(Neve.lerRecortes('10,20,30,40;1,2,3,4'), [[10, 20, 30, 40], [1, 2, 3, 4]]);
+  assert.deepStrictEqual(Neve.lerRecortes(''), []);
+  assert.deepStrictEqual(Neve.lerRecortes(null), []);
+  assert.deepStrictEqual(Neve.lerRecortes('1,2,3'), []);
+});

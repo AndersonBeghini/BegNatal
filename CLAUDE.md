@@ -42,7 +42,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - [x] 3 Árvore com luzes (100 luzes detectadas na foto, pisca-pisca marcado + escurecida sincronizada)
 - [x] 4 Sagrada Família (estrela, feixe, partículas, chamas, luz no menino)
 - [x] 5 Lareira com meias (foto sem as chamas estáticas, img/slide05-semfogo.jpg + fogo de partículas js/fogo.js; VELOCIDADE=0.65)
-- [ ] 6 Sala com janela e neve
+- [x] 6 Sala com janela e neve (neve com máscara dos vidros img/slide06-vidro.png, pisca-pisca, vapor)
 - [ ] 7 Noel descendo a lareira
 - [ ] 8 Reis Magos
 - [ ] 9 Boneco de neve

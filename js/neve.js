@@ -22,16 +22,36 @@
     return flocos;
   }
 
+  // "x,y,w,h;x,y,w,h" → [[x,y,w,h], ...] (áreas onde a neve aparece; vazio = tela toda)
+  function lerRecortes(texto) {
+    if (!texto) return [];
+    var saida = [];
+    var partes = texto.split(';');
+    for (var i = 0; i < partes.length; i++) {
+      var n = partes[i].split(',');
+      if (n.length !== 4) continue;
+      saida.push([+n[0], +n[1], +n[2], +n[3]]);
+    }
+    return saida;
+  }
+
   function anexar(canvas, quantidade) {
     var ctx = canvas.getContext('2d');
     var larg = canvas.width, alt = canvas.height;
     var flocos = gerarFlocos(quantidade, larg, alt, Math.random);
     var vento = parseFloat(canvas.getAttribute('data-vento') || '0.3');
+    var recortes = lerRecortes(canvas.getAttribute('data-recorte'));
     var raf = null, t = 0;
 
     function quadro() {
       t += 0.016;
       ctx.clearRect(0, 0, larg, alt);
+      if (recortes.length) {
+        ctx.save();
+        ctx.beginPath();
+        for (var k = 0; k < recortes.length; k++) ctx.rect(recortes[k][0], recortes[k][1], recortes[k][2], recortes[k][3]);
+        ctx.clip();
+      }
       ctx.fillStyle = '#ffffff';
       for (var i = 0; i < flocos.length; i++) {
         var f = flocos[i];
@@ -46,6 +66,7 @@
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+      if (recortes.length) ctx.restore();
       raf = raiz.requestAnimationFrame(quadro);
     }
 
@@ -79,7 +100,7 @@
     });
   }
 
-  var api = { gerarFlocos: gerarFlocos, anexar: anexar, ativarAutomatico: ativarAutomatico };
+  var api = { gerarFlocos: gerarFlocos, lerRecortes: lerRecortes, anexar: anexar, ativarAutomatico: ativarAutomatico };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.Neve = api;

@@ -99,6 +99,30 @@ def slide05_sem_fogo():
     print('slide05-semfogo.jpg')
 
 
+def slide06_vidro():
+    """Máscara dos vidros da janela do slide 6: azulado = vidro/paisagem (mostra a neve)."""
+    from PIL import ImageFilter
+    im = Image.open(os.path.join(DEST, 'slide06.jpg')).convert('RGB')
+    w, h = im.size
+    m = Image.new('L', (w, h), 0)
+    pi, pm = im.load(), m.load()
+    for y in range(h):
+        for x in range(w):
+            if x > 1060 or y > 872:
+                continue
+            r, g, b = pi[x, y]
+            if b > r + 8:
+                pm[x, y] = 255
+    m = m.filter(ImageFilter.MedianFilter(5))
+    m = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(7))  # fecha furinhos sem cobrir as divisórias
+    m = m.filter(ImageFilter.GaussianBlur(1.2))
+    rgba = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+    rgba.putalpha(m)
+    rgba.save(os.path.join(DEST, 'slide06-vidro.png'), optimize=True)
+    print('slide06-vidro.png')
+
+
 if __name__ == '__main__':
     main()
     slide05_sem_fogo()
+    slide06_vidro()
