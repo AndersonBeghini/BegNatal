@@ -3,6 +3,7 @@
 Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda no navegador de uma Smart TV LG e fica hospedada na Vercel.
 
 - Repositório: https://github.com/AndersonBeghini/BegNatal
+- Site no ar: https://begnatal.vercel.app (Vercel, preset Other, sem build; cada push no main publica de novo)
 - Desenho do projeto: `docs/superpowers/specs/2026-12-24-carrossel-natal-design.md`
 - Plano: `docs/superpowers/plans/2026-12-24-carrossel-natal.md`
 
