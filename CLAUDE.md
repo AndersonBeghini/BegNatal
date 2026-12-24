@@ -37,7 +37,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 
 - [x] 1 Pinheiros com neve (foto + neve, névoa, estrelas, trenó ao longe)
 - [x] 2 Lua e trenó (trenó cruza a lua, janelas, luzes do telhado, fumaça)
-- [ ] 3 Árvore com luzes
+- [x] 3 Árvore com luzes (100 luzes detectadas na foto, pisca-pisca marcado + escurecida sincronizada)
 - [ ] 4 Sagrada Família
 - [ ] 5 Lareira com meias
 - [ ] 6 Sala com janela e neve

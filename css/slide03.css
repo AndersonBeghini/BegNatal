@@ -1,0 +1,110 @@
+/* Slide 3 — Árvore de Natal com enfeites, luzes piscando e presentes */
+
+#slide03 .luz { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+
+/* Brilho geral da árvore, que pulsa junto com o pisca-pisca */
+#slide03 .aura {
+  position: absolute;
+  left: 885px;
+  top: 520px;
+  width: 1100px;
+  height: 1000px;
+  margin: -500px 0 0 -550px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,200,110,.35) 0, rgba(255,180,80,.12) 40%, rgba(255,160,60,0) 65%);
+  background: radial-gradient(ellipse at center, rgba(255,200,110,.35) 0, rgba(255,180,80,.12) 40%, rgba(255,160,60,0) 65%);
+  opacity: 0;
+}
+
+#slide03 .estrela-topo { width: 170px; height: 170px; margin: -85px 0 0 -85px; }
+
+#slide03 .raios {
+  position: absolute;
+  left: 873px;
+  top: 58px;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  opacity: .55;
+}
+#slide03 .raios:before, #slide03 .raios:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 178px;
+  width: 360px;
+  height: 4px;
+  background: -webkit-linear-gradient(left, rgba(255,230,160,0) 0, rgba(255,240,200,.95) 50%, rgba(255,230,160,0) 100%);
+  background: linear-gradient(to right, rgba(255,230,160,0) 0, rgba(255,240,200,.95) 50%, rgba(255,230,160,0) 100%);
+}
+#slide03 .raios:after { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
+
+/* Escurece levemente a árvore da foto no "apagar", para o pisca-pisca ficar evidente */
+#slide03 .sombra {
+  position: absolute;
+  left: 885px;
+  top: 500px;
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(20,8,0,.55) 0, rgba(20,8,0,.35) 45%, rgba(20,8,0,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(20,8,0,.55) 0, rgba(20,8,0,.35) 45%, rgba(20,8,0,0) 70%);
+  opacity: 0;
+}
+
+/* Poeira dourada subindo em volta da árvore */
+#slide03 .po {
+  position: absolute;
+  top: 820px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe6a6;
+  box-shadow: 0 0 8px 2px rgba(255,210,120,.8);
+  opacity: 0;
+}
+#slide03 .po.p1 { left: 620px; } #slide03 .po.p2 { left: 700px; top: 700px; }
+#slide03 .po.p3 { left: 780px; } #slide03 .po.p4 { left: 860px; top: 760px; }
+#slide03 .po.p5 { left: 940px; } #slide03 .po.p6 { left: 1020px; top: 720px; }
+#slide03 .po.p7 { left: 1100px; } #slide03 .po.p8 { left: 1170px; top: 780px; }
+#slide03 .po.p9 { left: 740px; top: 600px; } #slide03 .po.p10 { left: 1060px; top: 560px; }
+
+#slide03.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+
+/* Pisca-pisca: quatro grupos que acendem e apagam de forma marcada, em sequência */
+#slide03.ativo .luz.l1 { -webkit-animation: s3-pisca 1.6s steps(1) infinite; animation: s3-pisca 1.6s steps(1) infinite; }
+#slide03.ativo .luz.l2 { -webkit-animation: s3-pisca 1.6s steps(1) -.4s infinite; animation: s3-pisca 1.6s steps(1) -.4s infinite; }
+#slide03.ativo .luz.l3 { -webkit-animation: s3-pisca 1.6s steps(1) -.8s infinite; animation: s3-pisca 1.6s steps(1) -.8s infinite; }
+#slide03.ativo .luz.l4 { -webkit-animation: s3-pisca 1.6s steps(1) -1.2s infinite; animation: s3-pisca 1.6s steps(1) -1.2s infinite; }
+#slide03.ativo .sombra { -webkit-animation: s3-sombra 1.6s ease-in-out infinite; animation: s3-sombra 1.6s ease-in-out infinite; }
+#slide03.ativo .aura { -webkit-animation: s3-aura 1.6s ease-in-out infinite; animation: s3-aura 1.6s ease-in-out infinite; }
+
+#slide03.ativo .estrela-topo { -webkit-animation: s3-estrela 3s ease-in-out infinite alternate; animation: s3-estrela 3s ease-in-out infinite alternate; }
+#slide03.ativo .raios { -webkit-animation: s3-raios 20s linear both; animation: s3-raios 20s linear both; }
+
+#slide03.ativo .po { -webkit-animation: s3-po 7s ease-out infinite; animation: s3-po 7s ease-out infinite; }
+#slide03.ativo .po:nth-of-type(2n) { -webkit-animation-duration: 9s; animation-duration: 9s; -webkit-animation-delay: -3s; animation-delay: -3s; }
+#slide03.ativo .po:nth-of-type(3n) { -webkit-animation-delay: -5s; animation-delay: -5s; }
+
+@-webkit-keyframes s3-estrela { from { opacity: .45; -webkit-transform: scale(.85); } to { opacity: 1; -webkit-transform: scale(1.15); } }
+@keyframes s3-estrela { from { opacity: .45; transform: scale(.85); } to { opacity: 1; transform: scale(1.15); } }
+@-webkit-keyframes s3-raios { from { -webkit-transform: rotate(0deg); } to { -webkit-transform: rotate(90deg); } }
+@keyframes s3-raios { from { transform: rotate(0deg); } to { transform: rotate(90deg); } }
+@-webkit-keyframes s3-po {
+  0% { opacity: 0; -webkit-transform: translate(0, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; -webkit-transform: translate(40px, -420px); }
+}
+@keyframes s3-po {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(40px, -420px); }
+}
+
+@-webkit-keyframes s3-pisca { 0% { opacity: 1; -webkit-transform: scale(1); } 50% { opacity: 0; -webkit-transform: scale(.5); } }
+@keyframes s3-pisca { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0; transform: scale(.5); } }
+@-webkit-keyframes s3-aura { 0%, 100% { opacity: .8; } 50% { opacity: .1; } }
+@keyframes s3-aura { 0%, 100% { opacity: .8; } 50% { opacity: .1; } }
+@-webkit-keyframes s3-sombra { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes s3-sombra { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
