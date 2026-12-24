@@ -42,5 +42,63 @@ def main():
         print(dest, im.size, os.path.getsize(os.path.join(DEST, dest)) // 1024, 'KB')
 
 
+def mascara_fogo(crop):
+    """Máscara (L) dos pixels de fogo: muito claros, ou quentes e saturados."""
+    import colorsys
+    from PIL import ImageFilter
+    w, h = crop.size
+    a = Image.new('L', (w, h), 0)
+    pc, pa = crop.load(), a.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b = pc[x, y]
+            hh, ss, vv = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            lum = 0.3 * r + 0.59 * g + 0.11 * b
+            v = 0
+            if lum > 205:
+                v = 255
+            elif hh < 0.17 and ss > 0.3 and lum > 110:
+                v = min(255, (lum - 110) * 2.7)
+            pa[x, y] = int(v)
+    return a.filter(ImageFilter.GaussianBlur(2))
+
+
+def slide05_sem_fogo():
+    """Apaga as chamas estáticas da foto da lareira (o fogo é desenhado em canvas por js/fogo.js)."""
+    from PIL import ImageFilter, ImageChops
+    caixa = (770, 440, 1140, 800)
+    im = Image.open(os.path.join(DEST, 'slide05.jpg')).convert('RGB')
+    crop = im.crop(caixa)
+    m = mascara_fogo(crop).point(lambda v: 255 if v > 25 else 0)
+    m = m.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(5))
+    # protege as toras: abaixo da linha das toras, o que não é fogo volta a ser o original
+    bruto = mascara_fogo(crop)
+    toras = Image.new('L', crop.size, 0)
+    pb, pt = bruto.load(), toras.load()
+    for y in range(240, crop.height):
+        for x in range(crop.width):
+            if pb[x, y] < 20:
+                pt[x, y] = 255
+    toras = toras.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.5))
+    m = ImageChops.multiply(m, ImageChops.invert(toras))
+    fora = ImageChops.invert(m)
+    # fundo estimado por "convolução normalizada": média dos pixels sem fogo ao redor
+    num = Image.composite(crop, Image.new('RGB', crop.size, 0), fora).filter(ImageFilter.GaussianBlur(28))
+    den = fora.filter(ImageFilter.GaussianBlur(28))
+    pn, pd = num.load(), den.load()
+    fundo = Image.new('RGB', crop.size)
+    pf = fundo.load()
+    for y in range(crop.height):
+        for x in range(crop.width):
+            d = max(pd[x, y], 1) / 255
+            r, g, b = pn[x, y]
+            pf[x, y] = (min(255, int(r / d)), min(255, int(g / d)), min(255, int(b / d)))
+    patch = Image.composite(fundo, crop, m)
+    im.paste(patch, caixa[:2])
+    im.save(os.path.join(DEST, 'slide05-semfogo.jpg'), quality=86, optimize=True, progressive=True)
+    print('slide05-semfogo.jpg')
+
+
 if __name__ == '__main__':
     main()
+    slide05_sem_fogo()

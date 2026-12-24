@@ -17,6 +17,8 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - `css/slideNN.css`: as animações de cada cena. Todas ficam sob `#slideNN.ativo`, para recomeçarem quando o slide entra.
 - `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala` e `iniciar`. A cada troca, dispara o evento `slide-ativo`.
 - `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`).
+- `js/fogo.js`: o fogo de partículas em canvas (`<canvas class="fogo" data-base="x0,x1,y" data-altura data-quantidade data-jatos>`). A constante `VELOCIDADE` controla o ritmo.
+- `ferramentas/otimizar.py`: gera as imagens de `img/` a partir de `imagens/` e cria `slide05-semfogo.jpg`, a foto com as chamas apagadas.
 - `tests/`: testes da lógica, com `node --test`.
 
 ## Como testar
@@ -39,7 +41,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - [x] 2 Lua e trenó (trenó cruza a lua, janelas, luzes do telhado, fumaça)
 - [x] 3 Árvore com luzes (100 luzes detectadas na foto, pisca-pisca marcado + escurecida sincronizada)
 - [x] 4 Sagrada Família (estrela, feixe, partículas, chamas, luz no menino)
-- [ ] 5 Lareira com meias
+- [x] 5 Lareira com meias (foto sem as chamas estáticas, img/slide05-semfogo.jpg + fogo de partículas js/fogo.js; VELOCIDADE=0.65)
 - [ ] 6 Sala com janela e neve
 - [ ] 7 Noel descendo a lareira
 - [ ] 8 Reis Magos

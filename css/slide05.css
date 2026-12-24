@@ -1,0 +1,70 @@
+/* Slide 5 — Lareira com meias de Natal cheias de presentes e chamas crepitando */
+
+#slide05 .camera { -webkit-transform-origin: 50% 60%; transform-origin: 50% 60%; }
+
+/* Fogo de partículas (js/fogo.js), sobre a foto com as chamas estáticas apagadas */
+#slide05 canvas.fogo { position: absolute; left: 745px; top: 390px; -webkit-filter: blur(1.5px); filter: blur(1.5px); }
+
+/* Brilho das brasas */
+#slide05 .brasas {
+  position: absolute;
+  left: 950px;
+  top: 820px;
+  width: 520px;
+  height: 200px;
+  margin: -100px 0 0 -260px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,140,40,.7) 0, rgba(255,90,20,.25) 45%, rgba(255,80,0,0) 70%);
+  background: radial-gradient(ellipse at center, rgba(255,140,40,.7) 0, rgba(255,90,20,.25) 45%, rgba(255,80,0,0) 70%);
+}
+
+/* Luz quente do fogo iluminando a sala */
+#slide05 .luz-sala {
+  position: absolute;
+  left: 960px;
+  top: 680px;
+  width: 2000px;
+  height: 1400px;
+  margin: -700px 0 0 -1000px;
+  border-radius: 50%;
+  background: -webkit-radial-gradient(center, ellipse, rgba(255,150,60,.28) 0, rgba(255,120,40,.1) 40%, rgba(255,110,30,0) 65%);
+  background: radial-gradient(ellipse at center, rgba(255,150,60,.28) 0, rgba(255,120,40,.1) 40%, rgba(255,110,30,0) 65%);
+}
+
+#slide05 .vela { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+#slide05 .luz { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+
+#slide05 .faisca {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow: 0 0 6px 2px rgba(255,150,40,.9);
+  opacity: 0;
+}
+
+#slide05.ativo .camera { -webkit-animation: camera-aproxima 20s ease-out both; animation: camera-aproxima 20s ease-out both; }
+#slide05.ativo .brasas { -webkit-animation: s5-crepitar 3s linear infinite; animation: s5-crepitar 3s linear infinite; }
+#slide05.ativo .luz-sala { -webkit-animation: s5-crepitar 2.6s linear infinite; animation: s5-crepitar 2.6s linear infinite; }
+#slide05.ativo .vela.v1 { -webkit-animation: s5-vela .4s ease-in-out infinite alternate; animation: s5-vela .4s ease-in-out infinite alternate; }
+#slide05.ativo .vela.v2 { -webkit-animation: s5-vela .5s ease-in-out -.2s infinite alternate; animation: s5-vela .5s ease-in-out -.2s infinite alternate; }
+#slide05.ativo .vela.v3 { -webkit-animation: s5-vela .35s ease-in-out -.1s infinite alternate; animation: s5-vela .35s ease-in-out -.1s infinite alternate; }
+#slide05.ativo .luz.l1 { -webkit-animation: brilho-piscar 1.8s ease-in-out infinite; animation: brilho-piscar 1.8s ease-in-out infinite; }
+#slide05.ativo .luz.l2 { -webkit-animation: brilho-piscar 1.8s ease-in-out -.6s infinite; animation: brilho-piscar 1.8s ease-in-out -.6s infinite; }
+#slide05.ativo .luz.l3 { -webkit-animation: brilho-piscar 1.8s ease-in-out -1.2s infinite; animation: brilho-piscar 1.8s ease-in-out -1.2s infinite; }
+#slide05.ativo .faisca.k1 { -webkit-animation: s5-faisca1 2.2s ease-out infinite; animation: s5-faisca1 2.2s ease-out infinite; }
+#slide05.ativo .faisca.k2 { -webkit-animation: s5-faisca2 2.8s ease-out -.7s infinite; animation: s5-faisca2 2.8s ease-out -.7s infinite; }
+#slide05.ativo .faisca.k3 { -webkit-animation: s5-faisca1 3.1s ease-out -1.4s infinite; animation: s5-faisca1 3.1s ease-out -1.4s infinite; }
+#slide05.ativo .faisca.k4 { -webkit-animation: s5-faisca2 2.5s ease-out -2s infinite; animation: s5-faisca2 2.5s ease-out -2s infinite; }
+#slide05.ativo .faisca.k5 { -webkit-animation: s5-faisca1 3.4s ease-out -.3s infinite; animation: s5-faisca1 3.4s ease-out -.3s infinite; }
+
+/* Oscilação irregular, como o crepitar */
+@-webkit-keyframes s5-crepitar { 0% { opacity: .7; } 13% { opacity: 1; } 21% { opacity: .55; } 37% { opacity: .9; } 52% { opacity: .65; } 64% { opacity: 1; } 80% { opacity: .6; } 100% { opacity: .7; } }
+@keyframes s5-crepitar { 0% { opacity: .7; } 13% { opacity: 1; } 21% { opacity: .55; } 37% { opacity: .9; } 52% { opacity: .65; } 64% { opacity: 1; } 80% { opacity: .6; } 100% { opacity: .7; } }
+@-webkit-keyframes s5-vela { from { opacity: .45; -webkit-transform: scale(.85); } to { opacity: .9; -webkit-transform: scale(1.08); } }
+@keyframes s5-vela { from { opacity: .45; transform: scale(.85); } to { opacity: .9; transform: scale(1.08); } }
+@-webkit-keyframes s5-faisca1 { 0% { opacity: 0; -webkit-transform: translate(0,0); } 10% { opacity: 1; } 100% { opacity: 0; -webkit-transform: translate(-40px,-300px); } }
+@keyframes s5-faisca1 { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 100% { opacity: 0; transform: translate(-40px,-300px); } }
+@-webkit-keyframes s5-faisca2 { 0% { opacity: 0; -webkit-transform: translate(0,0); } 10% { opacity: 1; } 100% { opacity: 0; -webkit-transform: translate(50px,-260px); } }
+@keyframes s5-faisca2 { 0% { opacity: 0; transform: translate(0,0); } 10% { opacity: 1; } 100% { opacity: 0; transform: translate(50px,-260px); } }
