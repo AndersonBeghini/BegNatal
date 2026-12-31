@@ -28,3 +28,20 @@ test('montar: as fotos dos temas só carregam quando o tema abre', function () {
   assert.ok(!/<img[^>]*\ssrc=/.test(temas));
   assert.ok(/<img[^>]*\sdata-src="img\/ano10\.jpg"/.test(temas));
 });
+test('processar: pontos de luz determinísticos, na área ou ao longo de uma linha', function () {
+  var m = '<!--PONTOS n=6 tipo=pisca cor=ouro x=100-200 y=10-20 seed=4-->';
+  assert.strictEqual(M.processar(m), M.processar(m));
+  var xs = M.processar(m).match(/left:([\d.]+)px/g).map(function (s) { return parseFloat(s.slice(5)); });
+  assert.strictEqual(xs.length, 6);
+  xs.forEach(function (x) { assert.ok(x >= 100 && x <= 200); });
+  var l = M.processar('<!--PONTOS n=4 linha=0,0;300,0 seed=4-->').match(/top:(-?[\d.]+)px/g);
+  l.forEach(function (s) { assert.ok(Math.abs(parseFloat(s.slice(4))) <= 6); });
+});
+test('montar: cada slide de fim de ano tem sua cena e a frase fica fora da câmera', function () {
+  var ano = M.montar().split('id="tema-fim-de-ano"')[1].split('id="inicio"')[0];
+  ano.split('<section').slice(1).forEach(function (s, i) {
+    assert.ok(/class="camera [^"]*"/.test(s), 'câmera ' + (i + 1));
+    assert.ok(s.indexOf('<!--') < 0, 'marcador sem processar ' + (i + 1));
+    assert.ok(/<\/div>\s*<div class="sombra"><\/div>\s*<p class="frase/.test(s), 'frase fora da câmera ' + (i + 1));
+  });
+});

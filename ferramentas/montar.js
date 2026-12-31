@@ -1,8 +1,12 @@
 /* Monta o index.html a partir de ferramentas/index.modelo.html, slides/slideNN.html (Natal)
  * e slides/fim_de_ano/frases.json (Fim de Ano: foto + frase animada).
+ * + slides/fim_de_ano/anoNN.html (o que se mexe por cima da foto).
  * Marcadores aceitos nos fragmentos:
  *   <!--TRENO-->                                   → silhueta do trenó com renas (ferramentas/treno.html)
  *   <!--ESTRELAS n=90 x=0-1920 y=0-520 seed=11-->  → estrelas determinísticas (classes e1/e2/e3)
+ *   <!--PONTOS n=20 tipo=pisca|flutua|petala cor=ouro|branco|verde|rosa x=0-1920 y=0-500 t=8-20 d=2-5 seed=1-->
+ *       pontos de luz espalhados na área (t = tamanho em px, d = duração em s); linha=x,y;x,y no lugar de x/y
+ *       espalha ao longo de um traçado
  */
 var fs = require('fs');
 var path = require('path');
@@ -44,15 +48,40 @@ function estrelas(attrs) {
   return '<g fill="#fff">' + out.join('') + '</g>';
 }
 
+function lugarNaLinha(linha, rnd) {
+  var pts = linha.split(';').map(function (p) { return p.split(',').map(Number); });
+  var pos = rnd() * (pts.length - 1), i = Math.min(Math.floor(pos), pts.length - 2), f = pos - i;
+  return [0, 1].map(function (c) { return pts[i][c] + (pts[i + 1][c] - pts[i][c]) * f + (rnd() - 0.5) * 8; });
+}
+
+function pontos(attrs) {
+  var rnd = aleatorioComSemente(parseInt(attrs.seed || '1', 10));
+  function sorteio(txt) { var f = faixa(txt); return f[0] + rnd() * (f[1] - f[0]); }
+  var out = [];
+  for (var i = 0; i < parseInt(attrs.n || '20', 10); i++) {
+    var p = attrs.linha ? lugarNaLinha(attrs.linha, rnd) : [sorteio(attrs.x || '0-1920'), sorteio(attrs.y || '0-500')];
+    var t = sorteio(attrs.t || '8-20'), d = sorteio(attrs.d || '2-5');
+    var tempo = 'animation-duration:' + d.toFixed(2) + 's;', atraso = 'animation-delay:-' + (rnd() * d).toFixed(2) + 's;';
+    out.push('<i class="ponto ' + (attrs.tipo || 'pisca') + ' ' + (attrs.cor || 'ouro') + '" style="left:' + p[0].toFixed(1) +
+      'px;top:' + p[1].toFixed(1) + 'px;width:' + t.toFixed(1) + 'px;height:' + t.toFixed(1) + 'px;' +
+      '-webkit-' + tempo + tempo + '-webkit-' + atraso + atraso + '"></i>');
+  }
+  return out.join('\n');
+}
+
+function lerAttrs(args) {
+  var attrs = {};
+  args.trim().split(/\s+/).forEach(function (kv) { var p = kv.split('='); if (p[0]) attrs[p[0]] = p[1]; });
+  return attrs;
+}
+
 var TRENO = fs.readFileSync(path.join(__dirname, 'treno.html'), 'utf8').trim();
 
 function processar(fragmento) {
   return fragmento
-    .replace(/<!--TRENO-->/g, '<div class="treno">' + TRENO + '</div>').replace(/<!--ESTRELAS([^>]*)-->/g, function (_, args) {
-    var attrs = {};
-    args.trim().split(/\s+/).forEach(function (kv) { var p = kv.split('='); if (p[0]) attrs[p[0]] = p[1]; });
-    return estrelas(attrs);
-  });
+    .replace(/<!--TRENO-->/g, '<div class="treno">' + TRENO + '</div>')
+    .replace(/<!--ESTRELAS([^>]*)-->/g, function (_, args) { return estrelas(lerAttrs(args)); })
+    .replace(/<!--PONTOS([^>]*)-->/g, function (_, args) { return pontos(lerAttrs(args)); });
 }
 
 // Foto só carrega quando o tema abre (js/temas.js troca data-src por src)
@@ -76,7 +105,10 @@ function secoesFimDeAno() {
   var itens = JSON.parse(fs.readFileSync(path.join(RAIZ, 'slides', 'fim_de_ano', 'frases.json'), 'utf8'));
   return itens.map(function (item, i) {
     var nn = (i < 9 ? '0' : '') + (i + 1);
-    return '<section class="slide" id="ano' + nn + '">\n<img class="foto" src="img/ano' + nn + '.jpg" alt="">\n' +
+    var cena = processar(fs.readFileSync(path.join(RAIZ, 'slides', 'fim_de_ano', 'ano' + nn + '.html'), 'utf8')).trim();
+    // a câmera alterna: um slide aproxima, o seguinte afasta. A frase fica fora dela, parada
+    return '<section class="slide" id="ano' + nn + '">\n<div class="camera ' + (i % 2 ? 'afasta' : 'aproxima') + '">\n' +
+      '<img class="foto" src="img/ano' + nn + '.jpg" alt="">\n' + cena + '\n</div>\n' +
       '<div class="sombra"></div>\n' + frase(item) + '\n</section>';
   });
 }

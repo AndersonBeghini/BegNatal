@@ -51,6 +51,39 @@ def fim_de_ano():
         print(os.path.basename(dest), os.path.getsize(dest) // 1024, 'KB')
 
 
+def raios_e_nevoa():
+    """Texturas do tema Fim de Ano: img/raios.png (feixes de luz) e img/nevoa.png (faixa de névoa)."""
+    import numpy as np
+    rng = np.random.default_rng(7)
+    n = 560
+    y, x = np.mgrid[0:n, 0:n] - (n - 1) / 2
+    r, ang = np.hypot(x, y) / (n / 2), np.arctan2(y, x)
+    feixes = sum(np.cos(ang * f + rng.uniform(0, 6.28)) / f ** .35 for f in (7, 11, 16, 23, 31))
+    feixes = np.clip((feixes - feixes.min()) / (feixes.max() - feixes.min()) * 1.7 - .6, 0, 1)
+    a = feixes * np.clip(1 - r, 0, 1) ** 1.3 * np.clip(r / .12, 0, 1)
+    salvar_alfa(a, (255, 232, 180), 'raios.png')
+
+    w, h = 1000, 260
+    soma, peso = np.zeros((h, w)), 1.0
+    for cel in (170, 85, 42, 21):  # ruído suave em várias escalas, esticado na horizontal
+        g = rng.random((h // (cel // 2) + 3, w // cel + 3))
+        soma += peso * np.asarray(Image.fromarray((g * 255).astype('uint8')).resize((w, h), Image.BICUBIC), float) / 255
+        peso *= .55
+    soma = (soma - soma.min()) / (soma.max() - soma.min())
+    yy, xx = np.mgrid[0:h, 0:w]
+    borda = np.sin(np.pi * yy / (h - 1)) ** 1.6 * np.clip(np.sin(np.pi * xx / (w - 1)) * 1.6, 0, 1) ** 1.5
+    a = np.clip(soma * 1.5 - .3, 0, 1) * borda
+    salvar_alfa(a, (255, 255, 255), 'nevoa.png')
+    salvar_alfa(a, (255, 218, 178), 'nevoa-quente.png')  # iluminada pelo sol (slide 10)
+
+
+def salvar_alfa(a, cor, nome):
+    im = Image.new('RGBA', (a.shape[1], a.shape[0]), cor + (0,))
+    im.putalpha(Image.fromarray((a * 255).astype('uint8')))
+    im.save(os.path.join(DEST, nome), optimize=True)
+    print(nome, os.path.getsize(os.path.join(DEST, nome)) // 1024, 'KB')
+
+
 def mascara_fogo(crop):
     """Máscara (L) dos pixels de fogo: muito claros, ou quentes e saturados."""
     import colorsys
@@ -204,3 +237,4 @@ if __name__ == '__main__':
     slide06_vidro()
     slide09_braco()
     fim_de_ano()
+    raios_e_nevoa()

@@ -1,4 +1,5 @@
-/* Tema Fim de Ano: foto parada + frase animada (slides/fim_de_ano/frases.json).
+/* Tema Fim de Ano: frase animada (slides/fim_de_ano/frases.json).
+ * O que se mexe na foto está em fim_de_ano_cenas.css.
  * As palavras entram uma a uma; o atraso de cada uma vem do montar.js. */
 @font-face {
   font-family: 'Alegreya';
