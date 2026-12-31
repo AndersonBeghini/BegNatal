@@ -10,6 +10,7 @@
  */
 var fs = require('fs');
 var path = require('path');
+var crypto = require('crypto');
 
 var RAIZ = path.join(__dirname, '..');
 var INICIO_FRASE = 1.2;    // s: espera o fade da foto
@@ -84,6 +85,15 @@ function processar(fragmento) {
     .replace(/<!--PONTOS([^>]*)-->/g, function (_, args) { return pontos(lerAttrs(args)); });
 }
 
+// img/x.jpg -> img/x.jpg?v=1a2b3c4d (do conteúdo): o navegador guarda as imagens por um dia,
+// e o endereço novo faz a foto trocada aparecer na hora
+function versionar(html) {
+  return html.replace(/"(img\/[^"?]+)"/g, function (_, arq) {
+    var v = crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ, arq))).digest('hex').slice(0, 8);
+    return '"' + arq + '?v=' + v + '"';
+  });
+}
+
 // Foto só carrega quando o tema abre (js/temas.js troca data-src por src)
 function adiarFotos(html) {
   return html.replace(/(<img\b[^>]*?)\ssrc=/g, '$1 data-src=');
@@ -129,9 +139,10 @@ function montar() {
   var html = modelo.replace('<!--CSS-->', css.join('\n'))
     .replace('<!--SLIDES-NATAL-->', adiarFotos(secoes.join('\n\n')))
     .replace('<!--SLIDES-FIM-DE-ANO-->', adiarFotos(secoesFimDeAno().join('\n\n')));
+  html = versionar(html);
   fs.writeFileSync(path.join(RAIZ, 'index.html'), html);
   return html;
 }
 
 if (require.main === module) { montar(); console.log('index.html montado'); }
-module.exports = { montar: montar, processar: processar, aleatorioComSemente: aleatorioComSemente };
+module.exports = { montar: montar, processar: processar, versionar: versionar, aleatorioComSemente: aleatorioComSemente };

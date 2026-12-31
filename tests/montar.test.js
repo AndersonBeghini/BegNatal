@@ -26,7 +26,7 @@ test('montar: 10 slides de fim de ano, separados do Natal, com as frases complet
 test('montar: as fotos dos temas só carregam quando o tema abre', function () {
   var temas = M.montar().split('id="tema-natal"')[1];
   assert.ok(!/<img[^>]*\ssrc=/.test(temas));
-  assert.ok(/<img[^>]*\sdata-src="img\/ano10\.jpg"/.test(temas));
+  assert.ok(/<img[^>]*\sdata-src="img\/ano10\.jpg/.test(temas));
 });
 test('processar: pontos de luz determinísticos, na área ou ao longo de uma linha', function () {
   var m = '<!--PONTOS n=6 tipo=pisca cor=ouro x=100-200 y=10-20 seed=4-->';
@@ -44,4 +44,12 @@ test('montar: cada slide de fim de ano tem sua cena e a frase fica fora da câme
     assert.ok(s.indexOf('<!--') < 0, 'marcador sem processar ' + (i + 1));
     assert.ok(/<\/div>\s*<div class="sombra"><\/div>\s*<p class="frase/.test(s), 'frase fora da câmera ' + (i + 1));
   });
+});
+test('versionar: o endereço da imagem muda quando o arquivo muda (o navegador não mostra a foto antiga)', function () {
+  var crypto = require('crypto'), fs = require('fs'), path = require('path');
+  var v = crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, '../img/ano03.jpg'))).digest('hex').slice(0, 8);
+  assert.strictEqual(M.versionar('<img data-src="img/ano03.jpg">'), '<img data-src="img/ano03.jpg?v=' + v + '">');
+  var html = M.montar();
+  assert.ok(html.indexOf('img/ano03.jpg?v=' + v) > 0);
+  assert.ok(!/"img\/[^"?]+"/.test(html), 'nenhuma imagem sem versão');
 });
