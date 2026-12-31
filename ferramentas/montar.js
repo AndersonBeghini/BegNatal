@@ -1,4 +1,5 @@
-/* Monta o index.html a partir de ferramentas/index.modelo.html e slides/slideNN.html.
+/* Monta o index.html a partir de ferramentas/index.modelo.html, slides/slideNN.html (Natal)
+ * e slides/fim_de_ano/frases.json (Fim de Ano: foto + frase animada).
  * Marcadores aceitos nos fragmentos:
  *   <!--TRENO-->                                   → silhueta do trenó com renas (ferramentas/treno.html)
  *   <!--ESTRELAS n=90 x=0-1920 y=0-520 seed=11-->  → estrelas determinísticas (classes e1/e2/e3)
@@ -7,6 +8,8 @@ var fs = require('fs');
 var path = require('path');
 
 var RAIZ = path.join(__dirname, '..');
+var INICIO_FRASE = 1.2;    // s: espera o fade da foto
+var PASSO_PALAVRA = 0.18;  // s entre uma palavra e a próxima
 var NOMES = [
   'Pinheiros com neve caindo', 'Lua e o trenó do Papai Noel', 'Árvore de Natal com luzes e presentes',
   'Sagrada Família', 'Lareira com meias e presentes', 'Sala com árvore e janela com neve',
@@ -52,6 +55,32 @@ function processar(fragmento) {
   });
 }
 
+// Foto só carrega quando o tema abre (js/temas.js troca data-src por src)
+function adiarFotos(html) {
+  return html.replace(/(<img\b[^>]*?)\ssrc=/g, '$1 data-src=');
+}
+
+// Uma frase vira linhas de palavras; cada palavra entra um pouco depois da anterior
+function frase(item) {
+  var n = 0;
+  var linhas = item.linhas.map(function (linha) {
+    return '<span class="linha">' + linha.split(' ').map(function (palavra) {
+      var atraso = (INICIO_FRASE + PASSO_PALAVRA * n++).toFixed(2) + 's';
+      return '<span class="palavra" style="-webkit-animation-delay:' + atraso + ';animation-delay:' + atraso + '">' + palavra + '</span>';
+    }).join(' ') + '</span>';
+  });
+  return '<p class="frase ' + item.efeito + '">\n' + linhas.join('\n') + '\n</p>';
+}
+
+function secoesFimDeAno() {
+  var itens = JSON.parse(fs.readFileSync(path.join(RAIZ, 'slides', 'fim_de_ano', 'frases.json'), 'utf8'));
+  return itens.map(function (item, i) {
+    var nn = (i < 9 ? '0' : '') + (i + 1);
+    return '<section class="slide" id="ano' + nn + '">\n<img class="foto" src="img/ano' + nn + '.jpg" alt="">\n' +
+      '<div class="sombra"></div>\n' + frase(item) + '\n</section>';
+  });
+}
+
 function montar() {
   var modelo = fs.readFileSync(path.join(RAIZ, 'ferramentas', 'index.modelo.html'), 'utf8');
   var css = [], secoes = [];
@@ -65,7 +94,9 @@ function montar() {
     if (fs.existsSync(arqCss)) css.push('<link rel="stylesheet" href="css/slide' + nn + '.css">');
     secoes.push('<section class="slide" id="slide' + nn + '">\n' + corpo + '\n</section>');
   }
-  var html = modelo.replace('<!--CSS-->', css.join('\n')).replace('<!--SLIDES-->', secoes.join('\n\n'));
+  var html = modelo.replace('<!--CSS-->', css.join('\n'))
+    .replace('<!--SLIDES-NATAL-->', adiarFotos(secoes.join('\n\n')))
+    .replace('<!--SLIDES-FIM-DE-ANO-->', adiarFotos(secoesFimDeAno().join('\n\n')));
   fs.writeFileSync(path.join(RAIZ, 'index.html'), html);
   return html;
 }

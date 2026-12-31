@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feliz Natal</title>
+<title>BegNatal</title>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/slide01.css">
 <link rel="stylesheet" href="css/slide02.css">
@@ -15,13 +15,16 @@
 <link rel="stylesheet" href="css/slide08.css">
 <link rel="stylesheet" href="css/slide09.css">
 <link rel="stylesheet" href="css/slide10.css">
+<link rel="stylesheet" href="css/fim_de_ano.css">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 <!-- ARQUIVO GERADO: edite slides/ e ferramentas/index.modelo.html e rode "npm run montar" -->
 <div id="palco">
+<div class="tema" id="tema-natal">
 <section class="slide" id="slide01">
 <div class="camera">
-  <img class="fundo" src="img/slide01.jpg" alt="">
+  <img class="fundo" data-src="img/slide01.jpg" alt="">
   <div class="nevoa n1"></div>
   <div class="nevoa n2"></div>
 <div class="treno"><div class="rastro"></div>
@@ -91,7 +94,7 @@
 
 <section class="slide" id="slide02">
 <div class="camera">
-  <img class="fundo" src="img/slide02.jpg" alt="">
+  <img class="fundo" data-src="img/slide02.jpg" alt="">
   <div class="halo"></div>
   <i class="janela" style="left:530px;top:758px;width:140px;height:140px;margin:-70px 0 0 -70px"></i>
   <i class="janela" style="left:770px;top:750px;width:80px;height:120px;margin:-60px 0 0 -40px"></i>
@@ -207,7 +210,7 @@
 
 <section class="slide" id="slide03">
 <div class="camera">
-  <img class="fundo" src="img/slide03.jpg" alt="">
+  <img class="fundo" data-src="img/slide03.jpg" alt="">
   <div class="sombra"></div>
   <div class="aura"></div>
   <div class="raios"></div>
@@ -327,7 +330,7 @@
 
 <section class="slide" id="slide04">
 <div class="camera">
-  <img class="fundo" src="img/slide04.jpg" alt="">
+  <img class="fundo" data-src="img/slide04.jpg" alt="">
   <div class="feixe"></div>
   <div class="divino"></div>
   <div class="raios-estrela"></div>
@@ -361,7 +364,7 @@
 
 <section class="slide" id="slide05">
 <div class="camera">
-  <img class="fundo" src="img/slide05-semfogo.jpg" alt="">
+  <img class="fundo" data-src="img/slide05-semfogo.jpg" alt="">
   <div class="luz-sala"></div>
   <canvas class="fogo" width="420" height="420" data-base="100,330,360" data-altura="380" data-quantidade="320" data-jatos="8"></canvas>
   <div class="brasas"></div>
@@ -426,7 +429,7 @@
 
 <section class="slide" id="slide06">
 <div class="camera">
-  <img class="fundo" src="img/slide06.jpg" alt="">
+  <img class="fundo" data-src="img/slide06.jpg" alt="">
   <canvas class="neve vidro" width="960" height="880" data-neve="220" data-vento="0.25"></canvas>
   <div class="sombra-arvore"></div>
   <div class="aura-arvore"></div>
@@ -500,7 +503,7 @@
 
 <section class="slide" id="slide07">
 <div class="camera">
-  <img class="fundo" src="img/slide07-fundo.jpg" alt="">
+  <img class="fundo" data-src="img/slide07-fundo.jpg" alt="">
   <div class="halo-lua"></div>
   <i class="brilho estrela" style="left:620px;top:90px"></i>
   <i class="brilho estrela" style="left:1180px;top:60px"></i>
@@ -551,7 +554,7 @@
   <i class="brilho quente luz l3" style="left:442px;top:1028px"></i>
   <i class="brilho quente luz l1" style="left:886px;top:1034px"></i>
   <div class="acima-chamine">
-    <div class="noel"><div class="balanco"><img src="img/slide07-noel.png" alt=""></div></div>
+    <div class="noel"><div class="balanco"><img data-src="img/slide07-noel.png" alt=""></div></div>
   </div>
   <div class="fuligem-nuvem"></div>
   <i class="brilho quente magia m1" style="left:880px;top:185px"></i>
@@ -568,7 +571,7 @@
 
 <section class="slide" id="slide08">
 <div class="camera">
-  <img class="fundo" src="img/slide08.jpg" alt="">
+  <img class="fundo" data-src="img/slide08.jpg" alt="">
   <div class="feixe"></div>
   <div class="raios-estrela"></div>
   <div class="raios-estrela diagonal"></div>
@@ -624,8 +627,8 @@
 
 <section class="slide" id="slide09">
 <div class="camera">
-  <img class="fundo" src="img/slide09-base.jpg" alt="">
-  <img class="braco" src="img/slide09-braco.png" alt="">
+  <img class="fundo" data-src="img/slide09-base.jpg" alt="">
+  <img class="braco" data-src="img/slide09-braco.png" alt="">
   <i class="brilho quente vila" style="left:1040px;top:490px"></i>
   <i class="brilho quente vila" style="left:1100px;top:525px"></i>
   <i class="brilho quente vila" style="left:1160px;top:545px"></i>
@@ -662,7 +665,7 @@
 
 <section class="slide" id="slide10">
 <div class="camera">
-  <img class="fundo" src="img/slide10.jpg" alt="">
+  <img class="fundo" data-src="img/slide10.jpg" alt="">
   <i class="brilho quente luz l1" style="left:798px;top:218px"></i>
   <i class="brilho quente luz l2" style="left:1198px;top:380px"></i>
   <i class="brilho quente luz l3" style="left:666px;top:336px"></i>
@@ -742,14 +745,129 @@
 </div>
 </section>
 </div>
+
+<div class="tema" id="tema-fim-de-ano">
+<section class="slide" id="ano01">
+<img class="foto" data-src="img/ano01.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase amanhece">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">a</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">gratidão</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">pelo</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">que</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">vivemos</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">seja</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">maior</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">que</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">a</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">saudade</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">do</span> <span class="palavra" style="-webkit-animation-delay:3.36s;animation-delay:3.36s">que</span> <span class="palavra" style="-webkit-animation-delay:3.54s;animation-delay:3.54s">passou.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano02">
+<img class="foto" data-src="img/ano02.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase aproxima">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">O</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">maior</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">presente</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">da</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">vida</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">é</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">ter</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">com</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">quem</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">compartilhar</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">os</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">melhores</span> <span class="palavra" style="-webkit-animation-delay:3.36s;animation-delay:3.36s">momentos.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano03">
+<img class="foto" data-src="img/ano03.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase aproxima">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">A</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">vida</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">fica</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">mais</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">bonita</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">quando</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">temos</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">boas</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">pessoas</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">ao</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">nosso</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">lado.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano04">
+<img class="foto" data-src="img/ano04.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase caminha">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Cada</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">desafio</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">nos</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">ensinou</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">algo.</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">Cada</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">conquista</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">nos</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">tornou</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">mais</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">fortes.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano05">
+<img class="foto" data-src="img/ano05.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase brota">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">nunca</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">nos</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">faltem</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">motivos</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">para</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">acreditar,</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">recomeçar</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">e</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">florescer.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano06">
+<img class="foto" data-src="img/ano06.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase amanhece">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">a</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">paz</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">esteja</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">presente</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">em</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">nossos</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">lares</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">e</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">em</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">nossos</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">corações.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano07">
+<img class="foto" data-src="img/ano07.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase caminha">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">possamos</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">ser</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">luz</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">na</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">vida</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">de</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">alguém</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">e</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">fazer</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">a</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">diferença</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:3.36s;animation-delay:3.36s">no</span> <span class="palavra" style="-webkit-animation-delay:3.54s;animation-delay:3.54s">mundo.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano08">
+<img class="foto" data-src="img/ano08.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase acende">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">o</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">novo</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">ano</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">traga</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">novos</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">sonhos,</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">grandes</span> <span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">conquistas</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">e</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">infinitas</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">possibilidades.</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano09">
+<img class="foto" data-src="img/ano09.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase acende">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Um</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">novo</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">ano,</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">uma</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">nova</span> <span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">história,</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">novas</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">oportunidades</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">para</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">sermos</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">felizes!</span></span>
+</p>
+</section>
+
+<section class="slide" id="ano10">
+<img class="foto" data-src="img/ano10.jpg" alt="">
+<div class="sombra"></div>
+<p class="frase amanhece">
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:1.20s;animation-delay:1.20s">Que</span> <span class="palavra" style="-webkit-animation-delay:1.38s;animation-delay:1.38s">Deus</span> <span class="palavra" style="-webkit-animation-delay:1.56s;animation-delay:1.56s">abençoe</span> <span class="palavra" style="-webkit-animation-delay:1.74s;animation-delay:1.74s">nossa</span> <span class="palavra" style="-webkit-animation-delay:1.92s;animation-delay:1.92s">família,</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.10s;animation-delay:2.10s">ilumine</span> <span class="palavra" style="-webkit-animation-delay:2.28s;animation-delay:2.28s">nossos</span> <span class="palavra" style="-webkit-animation-delay:2.46s;animation-delay:2.46s">caminhos</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:2.64s;animation-delay:2.64s">e</span> <span class="palavra" style="-webkit-animation-delay:2.82s;animation-delay:2.82s">faça</span> <span class="palavra" style="-webkit-animation-delay:3.00s;animation-delay:3.00s">do</span> <span class="palavra" style="-webkit-animation-delay:3.18s;animation-delay:3.18s">novo</span> <span class="palavra" style="-webkit-animation-delay:3.36s;animation-delay:3.36s">ano</span> <span class="palavra" style="-webkit-animation-delay:3.54s;animation-delay:3.54s">um</span> <span class="palavra" style="-webkit-animation-delay:3.72s;animation-delay:3.72s">tempo</span></span>
+<span class="linha"><span class="palavra" style="-webkit-animation-delay:3.90s;animation-delay:3.90s">de</span> <span class="palavra" style="-webkit-animation-delay:4.08s;animation-delay:4.08s">saúde,</span> <span class="palavra" style="-webkit-animation-delay:4.26s;animation-delay:4.26s">amor,</span> <span class="palavra" style="-webkit-animation-delay:4.44s;animation-delay:4.44s">paz</span> <span class="palavra" style="-webkit-animation-delay:4.62s;animation-delay:4.62s">e</span> <span class="palavra" style="-webkit-animation-delay:4.80s;animation-delay:4.80s">realizações!</span></span>
+</p>
+</section>
+</div>
+
+<div id="inicio">
+<h1>Escolha o tema</h1>
+<button type="button" class="escolha natal" data-tema="natal"><span class="nome">Temas<br>Natalinos</span></button>
+<button type="button" class="escolha ano" data-tema="fim-de-ano"><span class="nome">Temas de<br>Fim de Ano</span></button>
+</div>
+<button type="button" id="voltar" tabindex="-1">Trocar de tema</button>
+</div>
 <script src="js/carrossel.js"></script>
 <script src="js/neve.js"></script>
 <script src="js/fogo.js"></script>
+<script src="js/temas.js"></script>
 <script src="js/tv.js"></script>
 <script>
   Neve.ativarAutomatico();
   Fogo.ativarAutomatico();
-  Carrossel.iniciar(Carrossel.lerParametros(location.search));
+  Carrossel.prepararPalco();
+  Temas.iniciar();
   TV.iniciar();
 </script>
 </body>

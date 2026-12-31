@@ -31,6 +31,10 @@ html, body {
   transition: opacity 1s ease;
 }
 
+/* Cada tema é um grupo de slides; só o tema escolhido é desenhado */
+.tema { display: none; }
+.tema.aberto { display: block; }
+
 /* O slide que entra aparece por cima (fade de 1 s); o que sai fica visível por baixo, ainda animando */
 .slide.visivel {
   opacity: 1;

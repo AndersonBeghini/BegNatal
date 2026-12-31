@@ -1,15 +1,23 @@
-# BegNatal — Carrossel de Natal
+# BegNatal — Carrossel multi-temas
 
-Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda no navegador de uma Smart TV LG e fica hospedada na Vercel.
+Página estática com uma tela inicial de dois botões (Temas Natalinos e Temas de Fim de Ano). Cada tema tem 10 slides de 20 s, em loop. Ela roda no navegador de uma Smart TV LG e fica hospedada na Vercel.
 
 - Repositório: https://github.com/AndersonBeghini/BegNatal
 - Site no ar: https://begnatal.vercel.app (Vercel, preset Other, sem build; cada push no main publica de novo)
 - Desenho do projeto: `docs/superpowers/specs/2026-12-24-carrossel-natal-design.md`
 - Plano: `docs/superpowers/plans/2026-12-24-carrossel-natal.md`
 
+## Temas (2026-12-30)
+
+- **Navegação** (`js/temas.js`, `css/inicio.css`): tudo numa página só, para a tela cheia e o som liberados pelo OK não se perderem. O tema aberto fica no `#` do endereço (`#natal`, `#fim-de-ano`), então o Voltar do controle retorna à tela inicial. Setas e ponteiro movem o destaque; OK ou clique abre; Esc, Backspace ou o botão "Trocar de tema" (visível só enquanto o ponteiro se mexe) voltam. `?slide=N` sem `#` continua abrindo o Natal (links antigos).
+- **Natal**: seções `#slide01`…`#slide10` dentro de `#tema-natal`.
+- **Fim de Ano**: seções `#ano01`…`#ano10` dentro de `#tema-fim-de-ano`. A foto fica parada, por pedido do usuário; só a frase é animada, palavra por palavra. Frases, quebras de linha e efeito (`amanhece`, `aproxima`, `caminha`, `brota`, `acende`) ficam em `slides/fim_de_ano/frases.json`; posição, cor e sombra de cada slide, em `css/fim_de_ano.css` (fonte Alegreya). Os originais `slides/fim_de_ano/SLIDEn.jpeg` viram `img/anoNN.jpg` com a função `fim_de_ano()` do `otimizar.py`.
+- As fotos `<img>` dos temas usam `data-src` (trocado pelo `montar.js`) e só carregam quando o tema abre.
+- **Para criar outro tema**: botão e `<div class="tema" id="tema-NOME">` em `ferramentas/index.modelo.html`, seções no `montar.js` e título em `TITULOS` no `js/temas.js`.
+
 ## Estrutura
 
-- `index.html`: o palco (`#palco`, 1920×1080) com as 10 seções `#slide01`…`#slide10`.
+- `index.html`: o palco (`#palco`, 1920×1080) com a tela inicial (`#inicio`) e um grupo `.tema` por tema.
 - `css/base.css`: tela cheia, escala, fade entre slides. Na troca, o slide novo recebe `ativo visivel` e o antigo fica `ativo saindo` até o fim do fade (1,1 s), para a animação dele não pular.
 - **Mudança de forma (2026-12-24):** o usuário pediu cenas realistas. Cada slide agora usa uma imagem gerada por IA (`imagens/slideNN.jpg`), e o código anima por cima (neve, brilhos, chamas, recortes em movimento).
 - `prompts/slideNN.md`: os pedidos de imagem (em inglês) para colar em outra IA. As instruções estão em `prompts/LEIA-ME.md`.
@@ -17,7 +25,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - `slides/slideNN.html`: o conteúdo de cada cena. O `index.html` é GERADO por `npm run montar` (`ferramentas/montar.js` e `ferramentas/index.modelo.html`). Não edite o `index.html` à mão.
 - `css/slideNN.css`: as animações de cada cena. Todas ficam sob `#slideNN.ativo`, para recomeçarem quando o slide entra.
 - `ferramentas/treno.html`: a silhueta SVG do trenó com 4 renas, usada nos slides 1 e 2 (`<!--TRENO-->`). **(2026-12-24)** O Papai Noel foi redesenhado de perfil, com gorro caído e pompom, barba, barriga, braço segurando as rédeas e saco de presentes, num trenó com encosto curvo, voluta na frente e esquis com suportes. As renas não mudaram.
-- `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala` e `iniciar`. A cada troca, dispara `slide-ativo` no slide que entra e, ao fim do fade, `slide-inativo` no que saiu. `?dur` fora de 3..3600 volta para 20; um `%` malformado na URL é ignorado.
+- `js/carrossel.js`: o loop, com `lerParametros`, `proximoIndice`, `calcularEscala`, `prepararPalco` (escala) e `iniciar({container, slide, dur})`, que roda os slides de um tema e devolve `{parar}`. A cada troca, dispara `slide-ativo` no slide que entra e, ao fim do fade, `slide-inativo` no que saiu. `?dur` fora de 3..3600 volta para 20; um `%` malformado na URL é ignorado.
 - `js/neve.js`: a neve em canvas (`<canvas class="neve" data-neve="N">`). Neve e fogo usam `Neve.fatorTempo` para andar no mesmo ritmo em qualquer taxa de quadros.
 - `js/fogo.js`: o fogo de partículas em canvas (`<canvas class="fogo" data-base="x0,x1,y" data-altura data-quantidade data-jatos>`). A constante `VELOCIDADE` controla o ritmo.
 - `ferramentas/otimizar.py`: gera as imagens de `img/` a partir de `imagens/` e cria `slide05-semfogo.jpg`, a foto com as chamas apagadas.
@@ -29,7 +37,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 
 - `npm test`: roda os testes de lógica.
 - `npx http-server -p 8080 -c-1`: sobe o servidor local.
-- `http://localhost:8080/?slide=N`: prende a página no slide N.
+- `http://localhost:8080/?slide=N`: prende a página no slide N do Natal; com `?slide=N#fim-de-ano`, no slide N do Fim de Ano.
 - `?dur=S`: define a duração de cada slide (mínimo 3 s).
 - Captura de tela: `npx playwright screenshot --viewport-size=1920,1080 --wait-for-timeout 3000 "http://localhost:8080/?slide=N" Temporários/slideNN.png`
 
@@ -39,7 +47,7 @@ Página estática com 10 cenas natalinas animadas (20 s cada, em loop). Ela roda
 - Animar só `transform` e `opacity` sempre que possível. No máximo 250 flocos de neve por slide.
 - Arquivos temporários ficam em `Temporários/`, que é ignorada pelo git.
 
-## Progresso das cenas
+## Progresso das cenas (Natal)
 
 - [x] 1 Pinheiros com neve (foto + neve, névoa, estrelas, trenó ao longe)
 - [x] 2 Lua e trenó (trenó cruza a lua, janelas, luzes do telhado, fumaça)

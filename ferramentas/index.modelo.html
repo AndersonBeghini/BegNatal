@@ -3,23 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feliz Natal</title>
+<title>BegNatal</title>
 <link rel="stylesheet" href="css/base.css">
 <!--CSS-->
+<link rel="stylesheet" href="css/fim_de_ano.css">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 <!-- ARQUIVO GERADO: edite slides/ e ferramentas/index.modelo.html e rode "npm run montar" -->
 <div id="palco">
-<!--SLIDES-->
+<div class="tema" id="tema-natal">
+<!--SLIDES-NATAL-->
+</div>
+
+<div class="tema" id="tema-fim-de-ano">
+<!--SLIDES-FIM-DE-ANO-->
+</div>
+
+<div id="inicio">
+<h1>Escolha o tema</h1>
+<button type="button" class="escolha natal" data-tema="natal"><span class="nome">Temas<br>Natalinos</span></button>
+<button type="button" class="escolha ano" data-tema="fim-de-ano"><span class="nome">Temas de<br>Fim de Ano</span></button>
+</div>
+<button type="button" id="voltar" tabindex="-1">Trocar de tema</button>
 </div>
 <script src="js/carrossel.js"></script>
 <script src="js/neve.js"></script>
 <script src="js/fogo.js"></script>
+<script src="js/temas.js"></script>
 <script src="js/tv.js"></script>
 <script>
   Neve.ativarAutomatico();
   Fogo.ativarAutomatico();
-  Carrossel.iniciar(Carrossel.lerParametros(location.search));
+  Carrossel.prepararPalco();
+  Temas.iniciar();
   TV.iniciar();
 </script>
 </body>

@@ -69,15 +69,9 @@
     el.className = semClasses(el.className, ['ativo', 'visivel', 'saindo']);
   }
 
-  function iniciar(opcoes) {
-    opcoes = opcoes || {};
-    var dur = opcoes.dur || DUR_PADRAO;
-    var doc = raiz.document;
-    var palco = doc.getElementById('palco');
-    var slides = palco.querySelectorAll('.slide');
-    var atual = opcoes.slide ? opcoes.slide - 1 : 0;
-    var timer = null;
-
+  // Encaixa o palco de 1920x1080 na tela, qualquer que seja o tamanho dela
+  function prepararPalco() {
+    var palco = raiz.document.getElementById('palco');
     function ajustarEscala() {
       var w = raiz.innerWidth, h = raiz.innerHeight;
       var e = calcularEscala(w, h);
@@ -86,7 +80,17 @@
       palco.style.webkitTransform = t;
       palco.style.transform = t;
     }
+    ajustarEscala();
+    raiz.addEventListener('resize', ajustarEscala);
+  }
 
+  // Roda os slides de opcoes.container (o tema escolhido). Devolve { parar }.
+  function iniciar(opcoes) {
+    var dur = opcoes.dur || DUR_PADRAO;
+    var doc = raiz.document;
+    var slides = opcoes.container.querySelectorAll('.slide');
+    var atual = opcoes.slide ? opcoes.slide - 1 : 0;
+    var timer = null;
     var saindo = null, timerSaida = null;
 
     function avisar(nome, id) {
@@ -131,10 +135,16 @@
       }, dur * 1000);
     }
 
-    ajustarEscala();
-    raiz.addEventListener('resize', ajustarEscala);
+    function parar() {
+      clearTimeout(timer);
+      concluirSaida();
+      saindo = slides[atual];
+      concluirSaida();
+    }
+
     ativar(atual);
     if (!opcoes.slide) agendar();
+    return { parar: parar };
   }
 
   var api = {
@@ -144,6 +154,7 @@
     entrarSlide: entrarSlide,
     sairSlide: sairSlide,
     finalizarSaida: finalizarSaida,
+    prepararPalco: prepararPalco,
     iniciar: iniciar
   };
 

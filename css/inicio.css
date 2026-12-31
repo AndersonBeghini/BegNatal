@@ -1,0 +1,113 @@
+/* Tela inicial: a tela dividida em dois botões, um por tema. O escolhido fica aceso; o outro escurece. */
+#inicio {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 5;
+  background: #0a1020;
+  -webkit-transition: opacity .8s ease;
+  transition: opacity .8s ease;
+}
+.em-tema #inicio {
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity .8s ease, visibility 0s linear .8s;
+  transition: opacity .8s ease, visibility 0s linear .8s;
+}
+
+#inicio h1 {
+  position: absolute;
+  left: 0;
+  top: 34px;
+  width: 1920px;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font: 500 56px/1.2 'Alegreya', Georgia, serif;
+}
+
+.escolha {
+  position: absolute;
+  top: 136px;
+  width: 960px;
+  height: 944px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background-color: #0a1020;
+  background-size: cover;
+  cursor: pointer;
+  outline: none;
+}
+.escolha.natal { left: 0; background-image: url(../img/slide03.jpg); background-position: 50% 0; }
+.escolha.ano { left: 960px; background-image: url(../img/ano09.jpg); background-position: 68% 50%; }
+
+/* Véu: escurece o botão que não está em destaque */
+.escolha:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: #060a16;
+  opacity: .62;
+  -webkit-transition: opacity .35s ease;
+  transition: opacity .35s ease;
+}
+.escolha:focus:before { opacity: 0; }
+
+/* Moldura dourada do botão em destaque */
+.escolha:after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  right: 24px;
+  bottom: 24px;
+  border: 8px solid #ffd77a;
+  border-radius: 28px;
+  opacity: 0;
+  -webkit-transition: opacity .35s ease;
+  transition: opacity .35s ease;
+}
+.escolha:focus:after { opacity: 1; }
+
+.escolha .nome {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 960px;
+  padding: 190px 0 80px;
+  color: #fff;
+  font: 400 136px/1.02 'Great Vibes', 'Brush Script MT', cursive;
+  text-align: center;
+  text-shadow: 0 3px 18px rgba(0,0,0,.75);
+  background: -webkit-linear-gradient(bottom, rgba(5,8,18,.88) 0, rgba(5,8,18,.7) 50%, rgba(5,8,18,0) 100%);
+  background: linear-gradient(to top, rgba(5,8,18,.88) 0, rgba(5,8,18,.7) 50%, rgba(5,8,18,0) 100%);
+}
+
+/* Durante um tema: aparece só enquanto o ponteiro se mexe (some junto com o cursor) */
+#voltar {
+  position: absolute;
+  right: 48px;
+  top: 48px;
+  z-index: 6;
+  padding: 18px 36px 20px;
+  border: 0;
+  border-radius: 44px;
+  background: rgba(8,12,24,.78);
+  color: #fff;
+  font: 500 36px/1.2 'Alegreya', Georgia, serif;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transition: opacity .4s ease;
+  transition: opacity .4s ease;
+}
+.em-tema #voltar { opacity: 1; visibility: visible; }
+.em-tema.sem-cursor #voltar { opacity: 0; pointer-events: none; }
+#voltar:hover { background: #ffd77a; color: #1a1408; }

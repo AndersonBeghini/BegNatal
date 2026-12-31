@@ -42,6 +42,15 @@ def main():
         print(dest, im.size, os.path.getsize(os.path.join(DEST, dest)) // 1024, 'KB')
 
 
+def fim_de_ano():
+    """Fotos do tema Fim de Ano: slides/fim_de_ano/SLIDEn.jpeg -> img/anoNN.jpg."""
+    for n in range(1, 11):
+        orig = os.path.join(RAIZ, 'slides', 'fim_de_ano', 'SLIDE%d.jpeg' % n)
+        dest = os.path.join(DEST, 'ano%02d.jpg' % n)
+        cobrir(Image.open(orig).convert('RGB'), 1920, 1080).save(dest, quality=84, optimize=True, progressive=True)
+        print(os.path.basename(dest), os.path.getsize(dest) // 1024, 'KB')
+
+
 def mascara_fogo(crop):
     """Máscara (L) dos pixels de fogo: muito claros, ou quentes e saturados."""
     import colorsys
@@ -194,3 +203,4 @@ if __name__ == '__main__':
     slide05_sem_fogo()
     slide06_vidro()
     slide09_braco()
+    fim_de_ano()

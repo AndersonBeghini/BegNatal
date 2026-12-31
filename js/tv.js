@@ -71,7 +71,11 @@
       var pedir = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen;
       var ativo = doc.fullscreenElement || doc.webkitFullscreenElement;
       if (pedir && !ativo) {
-        try { pedir.call(el); } catch (e) {}
+        // o OK num botão gera tecla e clique: o segundo pedido pode ser recusado, sem problema
+        try {
+          var p = pedir.call(el);
+          if (p && p.then) p.then(null, function () {});
+        } catch (e) {}
       }
       // um gesto do usuário também libera o vídeo mudo e a trava de tela
       if (acordada) { acordada.comSom(); acordada.pedirTrava(); }

@@ -63,3 +63,19 @@ test('troca: reentrar num slide reinicia as classes sem duplicar', function () {
   C.entrarSlide(a);
   assert.strictEqual(a.className.replace(/\s+/g, ' ').trim(), 'slide ativo visivel');
 });
+test('iniciar/parar: ao parar, nenhum slide fica ativo e o que estava ativo avisa que saiu', function () {
+  var avisos = [];
+  var slides = [el('ano01'), el('ano02')];
+  global.window = {
+    CustomEvent: function (tipo, o) { this.type = tipo; this.detail = o.detail; },
+    document: { dispatchEvent: function (ev) { avisos.push(ev.type + ':' + ev.detail.id); } }
+  };
+  var caminho = require.resolve('../js/carrossel.js');
+  delete require.cache[caminho];
+  var c = require(caminho).iniciar({ container: { querySelectorAll: function () { return slides; } }, dur: 20, slide: 2 });
+  assert.ok(tem(slides[1], 'ativo') && !tem(slides[0], 'ativo'));
+  c.parar();
+  assert.ok(!tem(slides[1], 'ativo') && !tem(slides[1], 'visivel'));
+  assert.deepStrictEqual(avisos, ['slide-ativo:ano02', 'slide-inativo:ano02']);
+  delete global.window;
+});
