@@ -33,8 +33,8 @@
 #ano01 .sombra { background: -webkit-linear-gradient(bottom, rgba(8,10,16,.82) 0, rgba(8,10,16,.55) 30%, rgba(8,10,16,0) 62%); background: linear-gradient(to top, rgba(8,10,16,.82) 0, rgba(8,10,16,.55) 30%, rgba(8,10,16,0) 62%); }
 #ano02 .frase { left: 84px; top: 310px; font-size: 68px; }
 #ano02 .sombra { background: -webkit-radial-gradient(330px 480px, 640px 440px, rgba(8,10,16,0.72) 0, rgba(8,10,16,0.61) 40%, rgba(8,10,16,0.25) 72%, rgba(8,10,16,0) 100%); background: radial-gradient(640px 440px at 330px 480px, rgba(8,10,16,0.72) 0, rgba(8,10,16,0.61) 40%, rgba(8,10,16,0.25) 72%, rgba(8,10,16,0) 100%); }
-#ano03 .frase { left: 84px; top: 290px; font-size: 68px; }
-#ano03 .sombra { background: -webkit-linear-gradient(left, rgba(8,10,16,.82) 0, rgba(8,10,16,.62) 26%, rgba(8,10,16,0) 46%); background: linear-gradient(to right, rgba(8,10,16,.82) 0, rgba(8,10,16,.62) 26%, rgba(8,10,16,0) 46%); }
+#ano03 .frase { left: 72px; top: 190px; font-size: 62px; }
+#ano03 .sombra { background: -webkit-radial-gradient(300px 345px, 600px 400px, rgba(8,10,16,0.74) 0, rgba(8,10,16,0.63) 40%, rgba(8,10,16,0.26) 72%, rgba(8,10,16,0) 100%); background: radial-gradient(600px 400px at 300px 345px, rgba(8,10,16,0.74) 0, rgba(8,10,16,0.63) 40%, rgba(8,10,16,0.26) 72%, rgba(8,10,16,0) 100%); }
 #ano04 .frase { left: 96px; top: 64px; font-size: 74px; color: #17301f; text-shadow: 0 0 24px rgba(255,255,255,.7); }
 #ano05 .frase { left: 96px; top: 150px; font-size: 88px; }
 #ano05 .sombra { background: -webkit-linear-gradient(left, rgba(8,10,16,.6) 0, rgba(8,10,16,.4) 35%, rgba(8,10,16,0) 65%); background: linear-gradient(to right, rgba(8,10,16,.6) 0, rgba(8,10,16,.4) 35%, rgba(8,10,16,0) 65%); }

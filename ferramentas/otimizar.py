@@ -46,6 +46,8 @@ def fim_de_ano():
     """Fotos do tema Fim de Ano: slides/fim_de_ano/SLIDEn.jpeg -> img/anoNN.jpg."""
     for n in range(1, 11):
         orig = os.path.join(RAIZ, 'slides', 'fim_de_ano', 'SLIDE%d.jpeg' % n)
+        nova = orig.replace('.jpeg', '-nova.jpeg')  # foto trocada depois (ex.: SLIDE3-nova.jpeg)
+        orig = nova if os.path.exists(nova) else orig
         dest = os.path.join(DEST, 'ano%02d.jpg' % n)
         cobrir(Image.open(orig).convert('RGB'), 1920, 1080).save(dest, quality=84, optimize=True, progressive=True)
         print(os.path.basename(dest), os.path.getsize(dest) // 1024, 'KB')

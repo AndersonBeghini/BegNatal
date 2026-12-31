@@ -14,16 +14,12 @@
 .ponto.ouro { background: -webkit-radial-gradient(center, circle closest-side, rgba(255,252,235,1) 0, rgba(255,214,130,.8) 28%, rgba(255,214,130,0) 100%); background: radial-gradient(circle closest-side at center, rgba(255,252,235,1) 0, rgba(255,214,130,.8) 28%, rgba(255,214,130,0) 100%); }
 .ponto.branco { background: -webkit-radial-gradient(center, ellipse closest-side, rgba(255,255,245,1) 0, rgba(255,255,245,0.8) 18%, rgba(255,255,245,0) 100%); background: radial-gradient(ellipse closest-side at center, rgba(255,255,245,1) 0, rgba(255,255,245,0.8) 18%, rgba(255,255,245,0) 100%); }
 .ponto.verde { background: -webkit-radial-gradient(center, ellipse closest-side, rgba(214,240,140,0.5) 0, rgba(214,240,140,0.35) 55%, rgba(214,240,140,0) 100%); background: radial-gradient(ellipse closest-side at center, rgba(214,240,140,0.5) 0, rgba(214,240,140,0.35) 55%, rgba(214,240,140,0) 100%); }
-.ponto.rosa { background: #d9568f; border-radius: 80% 10% 80% 30%; }
 .slide.ativo .ponto.pisca { -webkit-animation-name: ano-pisca; animation-name: ano-pisca; -webkit-animation-timing-function: ease-in-out; animation-timing-function: ease-in-out; -webkit-animation-iteration-count: infinite; animation-iteration-count: infinite; }
 .slide.ativo .ponto.flutua { -webkit-animation-name: ano-flutua; animation-name: ano-flutua; -webkit-animation-timing-function: ease-in-out; animation-timing-function: ease-in-out; -webkit-animation-iteration-count: infinite; animation-iteration-count: infinite; }
-.slide.ativo .ponto.petala { -webkit-animation-name: ano-petala; animation-name: ano-petala; -webkit-animation-timing-function: linear; animation-timing-function: linear; -webkit-animation-iteration-count: infinite; animation-iteration-count: infinite; }
 @-webkit-keyframes ano-pisca { 0%, 100% { opacity: 0; -webkit-transform: scale(.4); } 50% { opacity: 1; -webkit-transform: scale(1); } }
 @keyframes ano-pisca { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1); } }
 @-webkit-keyframes ano-flutua { 0% { opacity: 0; -webkit-transform: translate(0, 40px); } 30%, 65% { opacity: .85; } 100% { opacity: 0; -webkit-transform: translate(45px, -130px); } }
 @keyframes ano-flutua { 0% { opacity: 0; transform: translate(0, 40px); } 30%, 65% { opacity: .85; } 100% { opacity: 0; transform: translate(45px, -130px); } }
-@-webkit-keyframes ano-petala { 0% { opacity: 0; -webkit-transform: translate(0, 0) rotate(0deg); } 8% { opacity: .95; } 35% { -webkit-transform: translate(-70px, 270px) rotate(160deg) scaleX(.5); } 65% { -webkit-transform: translate(10px, 520px) rotate(300deg) scaleX(1); } 88% { opacity: .9; } 100% { opacity: 0; -webkit-transform: translate(-90px, 800px) rotate(520deg) scaleX(.6); } }
-@keyframes ano-petala { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 8% { opacity: .95; } 35% { transform: translate(-70px, 270px) rotate(160deg) scaleX(.5); } 65% { transform: translate(10px, 520px) rotate(300deg) scaleX(1); } 88% { opacity: .9; } 100% { opacity: 0; transform: translate(-90px, 800px) rotate(520deg) scaleX(.6); } }
 
 /* ===== Sol: feixes que giram devagar e halo que respira ===== */
 .raios { position: absolute; display: block; }
@@ -60,14 +56,14 @@
 #ano10 .nevoa.n2 { left: 520px; top: 670px; width: 1200px; height: 260px; }
 #ano10 .nevoa.n3 { left: 1000px; top: 635px; width: 900px; height: 170px; }
 
-/* ===== 3: luz do sol oscilando entre as folhas ===== */
+/* ===== 3: sol baixo entre as folhas (o brilho nas mãos é o .clarao, junto com o slide 7) ===== */
+#ano03 .raios { left: -470px; top: -820px; width: 1600px; height: 1600px; }
+#ano03 .halo { left: -20px; top: -350px; width: 700px; height: 700px; }
 #ano03 .luz { position: absolute; background: -webkit-radial-gradient(center, ellipse closest-side, rgba(255,236,170,0.5) 0, rgba(255,236,170,0.28) 45%, rgba(255,236,170,0) 100%); background: radial-gradient(ellipse closest-side at center, rgba(255,236,170,0.5) 0, rgba(255,236,170,0.28) 45%, rgba(255,236,170,0) 100%); }
-#ano03 .luz.l1 { left: -170px; top: 780px; width: 800px; height: 340px; }
-#ano03 .luz.l2 { left: 180px; top: -60px; width: 760px; height: 460px; }
-#ano03 .luz.l3 { left: 1130px; top: -40px; width: 820px; height: 420px; }
+#ano03 .luz.l1 { left: 420px; top: -60px; width: 760px; height: 420px; }
+#ano03 .luz.l2 { left: -60px; top: 760px; width: 720px; height: 300px; }
 #ano03.ativo .luz.l1 { -webkit-animation: ano-folhas 7s ease-in-out infinite alternate; animation: ano-folhas 7s ease-in-out infinite alternate; }
 #ano03.ativo .luz.l2 { -webkit-animation: ano-folhas 9s ease-in-out -4s infinite alternate; animation: ano-folhas 9s ease-in-out -4s infinite alternate; }
-#ano03.ativo .luz.l3 { -webkit-animation: ano-folhas 11s ease-in-out -7s infinite alternate; animation: ano-folhas 11s ease-in-out -7s infinite alternate; }
 @-webkit-keyframes ano-folhas { 0% { opacity: .1; -webkit-transform: translate(-40px, 0) rotate(-6deg); } 35% { opacity: .8; } 60% { opacity: .35; } 100% { opacity: .95; -webkit-transform: translate(50px, 12px) rotate(5deg); } }
 @keyframes ano-folhas { 0% { opacity: .1; transform: translate(-40px, 0) rotate(-6deg); } 35% { opacity: .8; } 60% { opacity: .35; } 100% { opacity: .95; transform: translate(50px, 12px) rotate(5deg); } }
 
@@ -83,8 +79,10 @@
 @-webkit-keyframes ano-asas { from { -webkit-transform: scaleY(1.3); } to { -webkit-transform: scaleY(-.7); } }
 @keyframes ano-asas { from { transform: scaleY(1.3); } to { transform: scaleY(-.7); } }
 
-/* ===== 7: clarão nas mãos quando a palavra "luz" aparece ===== */
-#ano07 .clarao { position: absolute; left: 477px; top: 67px; width: 620px; height: 620px; border-radius: 50%; opacity: 0; background: -webkit-radial-gradient(center, ellipse closest-side, rgba(255,226,150,0.95) 0, rgba(255,226,150,0.5) 25%, rgba(255,226,150,0.15) 60%, rgba(255,226,150,0) 100%); background: radial-gradient(ellipse closest-side at center, rgba(255,226,150,0.95) 0, rgba(255,226,150,0.5) 25%, rgba(255,226,150,0.15) 60%, rgba(255,226,150,0) 100%); }
+/* ===== 3 e 7: clarão nas mãos, junto com a palavra-chave ("pessoas" e "luz") ===== */
+#ano07 .clarao { left: 477px; top: 67px; }
+#ano03 .clarao { left: 1033px; top: 390px; }
+.clarao { position: absolute; width: 620px; height: 620px; border-radius: 50%; opacity: 0; background: -webkit-radial-gradient(center, ellipse closest-side, rgba(255,226,150,0.95) 0, rgba(255,226,150,0.5) 25%, rgba(255,226,150,0.15) 60%, rgba(255,226,150,0) 100%); background: radial-gradient(ellipse closest-side at center, rgba(255,226,150,0.95) 0, rgba(255,226,150,0.5) 25%, rgba(255,226,150,0.15) 60%, rgba(255,226,150,0) 100%); }
 .slide.ativo .clarao { -webkit-animation: ano-clarao 20s ease-in-out both; animation: ano-clarao 20s ease-in-out both; }
 @-webkit-keyframes ano-clarao { 0%, 8% { opacity: 0; -webkit-transform: scale(.2); } 15% { opacity: 1; -webkit-transform: scale(1.1); } 28% { opacity: .4; -webkit-transform: scale(.8); } 46% { opacity: .75; -webkit-transform: scale(1); } 64% { opacity: .4; -webkit-transform: scale(.85); } 82% { opacity: .75; -webkit-transform: scale(1); } 100% { opacity: .5; -webkit-transform: scale(.9); } }
 @keyframes ano-clarao { 0%, 8% { opacity: 0; transform: scale(.2); } 15% { opacity: 1; transform: scale(1.1); } 28% { opacity: .4; transform: scale(.8); } 46% { opacity: .75; transform: scale(1); } 64% { opacity: .4; transform: scale(.85); } 82% { opacity: .75; transform: scale(1); } 100% { opacity: .5; transform: scale(.9); } }
@@ -111,3 +109,4 @@
 
 /* ===== 6: reflexos na água: riscos achatados, não bolinhas ===== */
 #ano06 .ponto { height: 4px !important; }
+#ano03.ativo .clarao { -webkit-animation-delay: 1s; animation-delay: 1s; }

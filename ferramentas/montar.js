@@ -4,7 +4,7 @@
  * Marcadores aceitos nos fragmentos:
  *   <!--TRENO-->                                   → silhueta do trenó com renas (ferramentas/treno.html)
  *   <!--ESTRELAS n=90 x=0-1920 y=0-520 seed=11-->  → estrelas determinísticas (classes e1/e2/e3)
- *   <!--PONTOS n=20 tipo=pisca|flutua|petala cor=ouro|branco|verde|rosa x=0-1920 y=0-500 t=8-20 d=2-5 seed=1-->
+ *   <!--PONTOS n=20 tipo=pisca|flutua cor=ouro|branco|verde x=0-1920 y=0-500 t=8-20 d=2-5 seed=1-->
  *       pontos de luz espalhados na área (t = tamanho em px, d = duração em s); linha=x,y;x,y no lugar de x/y
  *       espalha ao longo de um traçado
  */
