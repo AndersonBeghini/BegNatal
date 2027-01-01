@@ -32,10 +32,11 @@
     webm.src = 'media/keepalive.webm';
     webm.type = 'video/webm';
     var mp4 = doc.createElement('source');
-    mp4.src = 'media/keepalive.mp4';
+    mp4.src = 'media/keepalive-longo.mp4';
     mp4.type = 'video/mp4';
-    video.appendChild(webm);
+    // O mp4 tem 10 min em HD: um vídeo de 1 s parava a cada volta para recomeçar, e a TV podia contar isso como parado
     video.appendChild(mp4);
+    video.appendChild(webm);
     doc.body.appendChild(video);
 
     function tocar() {
